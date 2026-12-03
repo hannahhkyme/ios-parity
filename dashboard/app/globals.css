@@ -105,6 +105,7 @@ button:disabled { background: var(--line-2); color: var(--muted); cursor: not-al
 .hero-card .eyebrow { text-transform: capitalize; }
 .hero-card h1 { margin: 0 0 8px; font-size: 48px; line-height: 1.02; font-weight: 600; letter-spacing: -.04em; }
 .hero-sub { opacity: .82; margin: 0 0 22px; font-size: 17px; max-width: 640px; }
+.hero-main { min-width: 0; }
 .hero-ids { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; }
 .hero-ids > * { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; min-width: 0; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.14); border-radius: 999px; padding: 4px 12px; text-decoration: none; }
 .hero-ids em { font-style: normal; opacity: .65; }
