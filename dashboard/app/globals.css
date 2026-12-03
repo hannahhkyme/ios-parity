@@ -159,7 +159,9 @@ td.crop img { max-width: 160px; max-height: 64px; object-fit: contain; border: 1
 .flow summary::after { content: "+"; margin-left: auto; color: var(--faint); font-size: 18px; line-height: 1; }
 .flow[open] summary::after { content: "–"; }
 .flow-meta { font-size: 13px; }
+.flow { overflow-x: auto; }
 .flow table { margin-top: 12px; border-top: 1px solid var(--line); }
+.flow td code { overflow-wrap: anywhere; }
 .footnote { margin-top: 32px; line-height: 1.7; }
 @media (max-width: 900px) {
   main { padding: 32px 20px 80px; }
