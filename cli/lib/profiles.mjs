@@ -380,6 +380,54 @@ export const PRESETS = {
       },
     },
   },
+  "acme-financial": {
+    displayName: "Acme Financial",
+    industry: "banking",
+    tagline: "A fictional financial planning and wealth advisory demo",
+    brand: { primary: "#334155", accent: "#475569", highlight: "#E2E8F0", surface: "#F1F5F9", onPrimary: "#FFFFFF" },
+    content: {
+      tabs: [
+        { id: "home", title: "Home", icon: "home" },
+        { id: "browse", title: "Services", icon: "list" },
+        { id: "account", title: "Account", icon: "person" },
+      ],
+      greeting: "Demo workspace",
+      hero: {
+        eyebrow: "FINANCIAL PLANNING",
+        title: "Plan your next step",
+        subtitle: "Explore ways to save, invest and prepare for retirement.",
+        cta: "Explore services",
+      },
+      stats: [
+        { label: "Planning areas", value: "4", icon: "list" },
+        { label: "Start here", value: "Goals", icon: "star" },
+      ],
+      sectionTitle: "Featured services",
+      searchPlaceholder: "Search services",
+      items: [
+        { title: "Financial Planning", subtitle: "Set your goals", value: "Plan", badge: "Goals", icon: "list" },
+        { title: "Investment Planning", subtitle: "Review your mix", value: "Invest", badge: "Portfolio", icon: "star" },
+        { title: "Retirement Planning", subtitle: "Plan future income", value: "Retire", badge: "Income", icon: "calendar" },
+        { title: "Estate Planning", subtitle: "Organize your legacy", value: "Legacy", badge: "Estate", icon: "heart" },
+      ],
+      detail: {
+        optionsTitle: "Choose your focus",
+        options: ["Saving", "Investing", "Retirement"],
+        primaryAction: "Save interest",
+        confirmation: "Interest saved",
+      },
+      account: {
+        name: "Demo account",
+        subtitle: "Financial planning explorer",
+        rows: [
+          { title: "Preferences", icon: "settings" },
+          { title: "Privacy", icon: "lock" },
+          { title: "Help & support", icon: "phone" },
+        ],
+        toggle: "Planning updates",
+      },
+    },
+  },
   gap: {
     displayName: "Gap",
     industry: "retail",
