@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import ScoreRing from "@/components/ScoreRing";
 import { getCustomer, evidenceUrl } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
@@ -10,6 +11,7 @@ function Device({ title, device, video, artifact, slug, kind }) {
   return (
     <div className="device">
       <div className="device-head">
+        <span className={`platform ${kind}`}>{kind === "ios" ? "iOS" : "Android"}</span>
         <strong>{title}</strong>
         <span className="muted">{device ? `${device.device} · ${device.os} · ${device.runner}` : "not run yet"}</span>
       </div>
@@ -34,16 +36,21 @@ export default async function CustomerPage({ params }) {
 
   return (
     <article style={{ "--brand": b.primary, "--brand-accent": b.accent, "--brand-hi": b.highlight }}>
-      <section className="hero-card" style={{ background: b.primary }}>
-        <div>
+      <a className="back" href="/">← Customers</a>
+      <section className="hero-card" style={{ "--c1": b.primary, "--c2": b.accent }}>
+        <div className="hero-main">
           <p className="eyebrow" style={{ color: b.highlight }}>{spec.industry} · generated {new Date(spec.createdAt).toLocaleDateString("en-US", { dateStyle: "medium" })}</p>
           <h1 data-testid="customer-name">{spec.company}</h1>
           <p className="hero-sub">{spec.tagline}</p>
-          <p className="hero-ids"><code>{spec.ios.bundleId}</code> (iOS) · <code>{spec.android.packageName}</code> (Android){spec.url && <> · <a href={spec.url}>{new URL(spec.url).host}</a></>}</p>
+          <div className="hero-ids">
+            <span><em>iOS</em><code>{spec.ios.bundleId}</code></span>
+            <span><em>Android</em><code>{spec.android.packageName}</code></span>
+            {spec.url && <a href={spec.url}>{new URL(spec.url).host.replace(/^www\./, "")} ↗</a>}
+          </div>
         </div>
         {report && (
           <div className="hero-score" data-testid="parity-score">
-            <strong>{report.summary.score}%</strong>
+            <ScoreRing score={report.summary.score} size={112} stroke={7} tone="light" />
             <span>{report.summary.checks.passed}/{report.summary.checks.total} checks</span>
           </div>
         )}
@@ -54,10 +61,10 @@ export default async function CustomerPage({ params }) {
       ) : (
         <>
           <div className="stats">
-            <div><strong>{report.summary.components.pass}/{report.summary.components.total}</strong><span>components identical</span></div>
-            <div><strong>{report.summary.components.warn}</strong><span>within-tolerance diffs</span></div>
-            <div><strong>{report.summary.components.fail}</strong><span>components failing</span></div>
-            <div><strong>{report.summary.flows.parity}/{report.summary.flows.total}</strong><span>flows pass on both</span></div>
+            <div><span>Components identical</span><strong>{report.summary.components.pass}<small>/{report.summary.components.total}</small></strong></div>
+            <div><span>Within-tolerance diffs</span><strong className={report.summary.components.warn ? "is-warn" : ""}>{report.summary.components.warn}</strong></div>
+            <div><span>Components failing</span><strong className={report.summary.components.fail ? "is-bad" : ""}>{report.summary.components.fail}</strong></div>
+            <div><span>Flows passing on both</span><strong>{report.summary.flows.parity}<small>/{report.summary.flows.total}</small></strong></div>
           </div>
 
           <h2 className="section-title">Screen recordings</h2>
@@ -116,7 +123,7 @@ export default async function CustomerPage({ params }) {
           <div className="flows">
             {report.flows.map((f) => (
               <details key={f.id} className="flow" data-testid={`flow-${f.id}`} open={f.status !== "pass"}>
-                <summary><Pill status={f.status} /> <strong>{f.name}</strong> <span className="muted">iOS {f.ios ? "passed" : "failed"} · Android {f.android ? "passed" : "failed"}</span></summary>
+                <summary><Pill status={f.status} /> <strong>{f.name}</strong> <span className="muted flow-meta">iOS {f.ios ? "passed" : "failed"} · Android {f.android ? "passed" : "failed"} · {f.steps.length} steps</span></summary>
                 <table>
                   <thead><tr><th>#</th><th>Step</th><th>iOS</th><th>Android</th></tr></thead>
                   <tbody>
@@ -133,7 +140,7 @@ export default async function CustomerPage({ params }) {
               </details>
             ))}
           </div>
-          <p className="muted small">Report generated {new Date(report.generatedAt).toLocaleString("en-US")}. Raw evidence: <a href={evidenceUrl(slug, "spec.json")}>spec.json</a> · <a href={evidenceUrl(slug, "parity.json")}>parity.json</a> · <a href={evidenceUrl(slug, "ios/components.json")}>iOS components.json</a> · <a href={evidenceUrl(slug, "android/components.json")}>Android components.json</a> · <a href={evidenceUrl(slug, "ios/flows.json")}>iOS flows.json</a> · <a href={evidenceUrl(slug, "android/flows.json")}>Android flows.json</a></p>
+          <p className="muted small footnote">Report generated {new Date(report.generatedAt).toLocaleString("en-US")}. Raw evidence: <a href={evidenceUrl(slug, "spec.json")}>spec.json</a> · <a href={evidenceUrl(slug, "parity.json")}>parity.json</a> · <a href={evidenceUrl(slug, "ios/components.json")}>iOS components.json</a> · <a href={evidenceUrl(slug, "android/components.json")}>Android components.json</a> · <a href={evidenceUrl(slug, "ios/flows.json")}>iOS flows.json</a> · <a href={evidenceUrl(slug, "android/flows.json")}>Android flows.json</a></p>
         </>
       )}
     </article>
