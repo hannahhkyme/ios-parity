@@ -37,10 +37,13 @@ export default function GenerateForm({ support = { available: true } }) {
   };
 
   return (
-    <form className="generate" onSubmit={submit}>
-      <label htmlFor="company">New customer</label>
+    <form className={`generate${support.available ? "" : " is-off"}`} onSubmit={submit}>
+      <div className="generate-head">
+        <label htmlFor="company">New customer</label>
+        <span className={`status-dot ${support.available ? "on" : "off"}`}>{support.available ? "Xcode ready" : "Generation runs on macOS"}</span>
+      </div>
       <div className="generate-row">
-        <input id="company" disabled={!support.available} data-testid="company-input" value={company} onChange={(e) => setCompany(e.target.value)} placeholder="Paste a company name or website, e.g. evinova.com" />
+        <input id="company" disabled={!support.available} data-testid="company-input" value={company} onChange={(e) => setCompany(e.target.value)} placeholder="Company name or website, e.g. evinova.com" />
         <button type="submit" disabled={!support.available || !company.trim() || (slug && !status?.hasReport)}>Generate apps</button>
       </div>
       {!support.available && <p className="notice" data-testid="generate-unavailable">{support.reason}</p>}
