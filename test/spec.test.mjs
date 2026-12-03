@@ -59,3 +59,12 @@ test("Fortitude Financial's website generates its advisory services demo", () =>
   assert.deepEqual(spec.content.items.map(({ title }) => title), ["Financial Planning", "Investment Management", "Retirement Strategies", "Legacy Planning"]);
   assert.equal(spec.flows.find(({ id }) => id === "search-filter").steps[1].text, "Retirement");
 });
+
+test("Acme Financial is a fictional financial planning customer without a website", () => {
+  const spec = buildSpec(parseCompanyInput("Acme Financial"));
+  assert.equal(spec.slug, "acme-financial");
+  assert.equal(spec.url, null);
+  assert.match(spec.tagline, /fictional/);
+  assert.deepEqual(spec.content.items.map(({ title }) => title), ["Financial Planning", "Investment Planning", "Retirement Planning", "Estate Planning"]);
+  assert.equal(spec.flows.find(({ id }) => id === "search-filter").steps[1].text, "Retirement");
+});
