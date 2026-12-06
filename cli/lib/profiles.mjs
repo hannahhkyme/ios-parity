@@ -428,6 +428,54 @@ export const PRESETS = {
       },
     },
   },
+  "urban-outfitters": {
+    displayName: "Urban Outfitters",
+    industry: "retail",
+    tagline: "Apparel, accessories and home essentials in a retail demo",
+    brand: { primary: "#111111", accent: "#333333", highlight: "#FFFFFF", surface: "#F5F5F5", onPrimary: "#FFFFFF" },
+    content: {
+      tabs: [
+        { id: "home", title: "Home", icon: "home" },
+        { id: "browse", title: "Shop", icon: "bag" },
+        { id: "account", title: "Account", icon: "person" },
+      ],
+      greeting: "Style, home and more",
+      hero: {
+        eyebrow: "NEW ARRIVALS",
+        title: "THE EVERYDAY EDIT",
+        subtitle: "Graphic tees, relaxed denim and finds for your space.",
+        cta: "Shop the edit",
+      },
+      stats: [
+        { label: "The edit", value: "4 finds", icon: "star" },
+        { label: "Your bag", value: "0 items", icon: "bag" },
+      ],
+      sectionTitle: "Featured picks",
+      searchPlaceholder: "Search the shop",
+      items: [
+        { title: "Graphic Tee", subtitle: "Vintage wash", value: "$34", badge: "New", icon: "star" },
+        { title: "Relaxed Jeans", subtitle: "Light wash", value: "$79", badge: "Denim", icon: "bag" },
+        { title: "Nylon Tote", subtitle: "Black", value: "$39", badge: "Accessories", icon: "bag" },
+        { title: "Printed Throw", subtitle: "Checkerboard", value: "$49", badge: "Home", icon: "heart" },
+      ],
+      detail: {
+        optionsTitle: "Select a size",
+        options: ["S", "M", "L"],
+        primaryAction: "Add to bag",
+        confirmation: "Added to bag",
+      },
+      account: {
+        name: "Demo shopper",
+        subtitle: "Urban Outfitters demo account",
+        rows: [
+          { title: "Orders & returns", icon: "list" },
+          { title: "Saved items", icon: "heart" },
+          { title: "Help & support", icon: "phone" },
+        ],
+        toggle: "New arrival alerts",
+      },
+    },
+  },
   gap: {
     displayName: "Gap",
     industry: "retail",

@@ -68,3 +68,17 @@ test("Acme Financial is a fictional financial planning customer without a websit
   assert.deepEqual(spec.content.items.map(({ title }) => title), ["Financial Planning", "Investment Planning", "Retirement Planning", "Estate Planning"]);
   assert.equal(spec.flows.find(({ id }) => id === "search-filter").steps[1].text, "Retirement");
 });
+
+test("Urban Outfitters resolves to one retail demo by domain or name", () => {
+  const spec = buildSpec(parseCompanyInput("https://www.urbanoutfitters.com/new-arrivals"));
+  assert.equal(spec.company, "Urban Outfitters");
+  assert.equal(spec.slug, "urban-outfitters");
+  assert.equal(spec.url, "https://www.urbanoutfitters.com/");
+  assert.equal(spec.industry, "retail");
+  assert.equal(spec.brand.primary, "#111111");
+  assert.equal(spec.content.detail.primaryAction, "Add to bag");
+  assert.equal(spec.flows.find(({ id }) => id === "search-filter").steps[1].text, "Nylon");
+  const fromName = buildSpec(parseCompanyInput("Urban Outfitters"));
+  assert.equal(fromName.slug, spec.slug);
+  assert.deepEqual(fromName.content, spec.content);
+});
