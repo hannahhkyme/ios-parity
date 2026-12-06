@@ -7,15 +7,19 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material3.Icon
+import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.PlatformTextStyle
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -26,19 +30,26 @@ fun ParityApp() {
     var openItem by remember { mutableStateOf<Int?>(null) }
     var bagCount by remember { mutableIntStateOf(0) }
     BackHandler(enabled = tab == "browse" && openItem != null) { openItem = null }
-    Column(Modifier.fillMaxSize().background(Brand.surface).systemBarsPadding()) {
-        Box(Modifier.weight(1f).fillMaxWidth()) {
-            when (tab) {
-                "browse" -> BrowseScreen(openItem, onOpen = { openItem = it }, onConfirm = { bagCount++ })
-                "account" -> AccountScreen()
-                else -> HomeScreen(
-                    bagCount = bagCount,
-                    openBrowse = { openItem = null; tab = "browse" },
-                    openItem = { openItem = it; tab = "browse" },
-                )
+    val insets = WindowInsets.safeDrawing.union(WindowInsets(top = 64.dp, bottom = 34.dp))
+    val navigationInset = WindowInsets.navigationBars.union(WindowInsets(bottom = 34.dp))
+    ProvideTextStyle(TextStyle(fontFamily = ParityFont, platformStyle = PlatformTextStyle(includeFontPadding = false))) {
+        Column(Modifier.fillMaxSize().background(Brand.surface).drawBehind {
+            val bottom = navigationInset.getBottom(this).toFloat()
+            drawRect(Color.White, topLeft = Offset(0f, size.height - bottom), size = Size(size.width, bottom))
+        }.windowInsetsPadding(insets)) {
+            Box(Modifier.weight(1f).fillMaxWidth()) {
+                when (tab) {
+                    "browse" -> BrowseScreen(openItem, onOpen = { openItem = it }, onConfirm = { bagCount++ })
+                    "account" -> AccountScreen()
+                    else -> HomeScreen(
+                        bagCount = bagCount,
+                        openBrowse = { openItem = null; tab = "browse" },
+                        openItem = { openItem = it; tab = "browse" },
+                    )
+                }
             }
+            ParityTabBar(tab) { openItem = null; tab = it }
         }
-        ParityTabBar(tab) { openItem = null; tab = it }
     }
 }
 
@@ -67,8 +78,7 @@ fun BrowseScreen(openItem: Int?, onOpen: (Int?) -> Unit, onConfirm: () -> Unit) 
         DetailScreen(Content.items[openItem], onBack = { onOpen(null) }, onConfirm = onConfirm)
         return
     }
-    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Spacer(Modifier.height(0.dp))
+    Column(Modifier.fillMaxSize().padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         SectionHeader("browse.title", Content.tabs[1].title)
         SearchField("browse.search", Content.searchPlaceholder, query) { query = it }
         Column(
@@ -90,10 +100,11 @@ fun DetailScreen(item: ItemContent, onBack: () -> Unit, onConfirm: () -> Unit) {
     var confirmed by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
         Row(
-            Modifier.padding(start = 20.dp, top = 8.dp).testTag("detail.back").clickable(onClick = onBack),
+            Modifier.padding(start = 20.dp, top = 8.dp).height(28.dp).testTag("detail.back").clickable(onClick = onBack),
             verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            Icon(Icons.Filled.ArrowBack, contentDescription = null, tint = Brand.primary, modifier = Modifier.size(18.dp))
+            ParityIcon(R.drawable.parity_back, Brand.primary, Modifier.size(18.dp))
             Text("Back", color = Brand.primary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
         }
         DetailHeader("detail.header", item)
@@ -115,8 +126,7 @@ fun DetailScreen(item: ItemContent, onBack: () -> Unit, onConfirm: () -> Unit) {
 @Composable
 fun AccountScreen() {
     var toggleOn by remember { mutableStateOf(false) }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Spacer(Modifier.height(0.dp))
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         SectionHeader("account.title", Content.tabs[2].title)
         ProfileHeader("account.profile", Content.account.name, Content.account.subtitle)
         Column(Modifier.padding(horizontal = 20.dp).clip(RoundedCornerShape(16.dp)), verticalArrangement = Arrangement.spacedBy(1.dp)) {

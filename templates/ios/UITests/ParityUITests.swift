@@ -8,7 +8,9 @@ struct PStep: Decodable { let action: String; let target: String; let value: Str
 struct PComp: Decodable { let id: String; let screen: String; let kind: String; let label: String }
 struct PScreen: Decodable { let id: String; let name: String; let route: [PStep] }
 struct PFlow: Decodable { let id: String; let name: String; let steps: [PStep] }
-struct PSpec: Decodable { let components: [PComp]; let screens: [PScreen]; let flows: [PFlow] }
+struct PStat: Decodable { let label: String; let tracksBag: Bool? }
+struct PContent: Decodable { let stats: [PStat] }
+struct PSpec: Decodable { let components: [PComp]; let screens: [PScreen]; let flows: [PFlow]; let content: PContent }
 
 final class ParityUITests: XCTestCase {
     private var app: XCUIApplication!
@@ -142,6 +144,17 @@ final class ParityUITests: XCTestCase {
         }
         let doc: [String: Any] = ["device": info, "components": results, "screens": screens]
         write(try JSONSerialization.data(withJSONObject: doc, options: [.prettyPrinted, .sortedKeys]), "components.json")
+        if let index = spec.content.stats.firstIndex(where: { $0.tracksBag == true }) {
+            let stat = spec.content.stats[index]
+            launch()
+            for count in 1...2 {
+                el("home.card.0").tap()
+                el("detail.primary").tap()
+                XCTAssertTrue(el("detail.confirmation").exists)
+                el("tab.home").tap()
+                XCTAssertEqual(el("home.stat.\(index)").label, "\(stat.label): \(count) \(count == 1 ? "item" : "items")")
+            }
+        }
     }
 
     func test2Flows() throws {

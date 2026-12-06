@@ -8,23 +8,20 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.PlatformTextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -42,6 +39,17 @@ private fun Modifier.parity(id: String, label: String, value: String? = null) =
 
 private fun Modifier.parityLeaf(id: String, label: String) =
     this.testTag(id).clearAndSetSemantics { contentDescription = label }
+
+val ParityFont = FontFamily(
+    Font(R.font.noto_regular),
+    Font(R.font.noto_semibold, FontWeight.SemiBold),
+    Font(R.font.noto_bold, FontWeight.Bold),
+)
+
+@Composable
+fun ParityIcon(icon: Int, tint: Color, modifier: Modifier) {
+    Icon(painterResource(icon), contentDescription = null, tint = tint, modifier = modifier)
+}
 
 @Composable
 fun BrandMark(size: Dp = 36.dp) {
@@ -62,7 +70,7 @@ fun TopBar(id: String, title: String, subtitle: String) {
             Text(title, color = Brand.primary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
             Text(subtitle, color = Brand.muted, fontSize = 13.sp)
         }
-        Icon(Icons.Filled.Notifications, null, tint = Brand.primary, modifier = Modifier.size(20.dp))
+        ParityIcon(R.drawable.parity_bell, Brand.primary, Modifier.size(20.dp))
     }
 }
 
@@ -76,7 +84,8 @@ fun HeroBanner(id: String, hero: HeroContent, action: () -> Unit) {
     ) {
         Text(hero.eyebrow.uppercase(), color = Brand.highlight, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.8.sp, modifier = Modifier.clearAndSetSemantics {})
         Text(hero.title, color = Brand.onPrimary, fontSize = 22.sp, fontWeight = FontWeight.Bold, modifier = Modifier.clearAndSetSemantics {})
-        Text(hero.subtitle, color = Brand.onPrimary.copy(alpha = 0.85f), fontSize = 14.sp, modifier = Modifier.clearAndSetSemantics {})
+        Text(hero.subtitle, color = Brand.onPrimary.copy(alpha = 0.85f), fontSize = 14.sp,
+            modifier = Modifier.padding(end = 24.dp).clearAndSetSemantics {})
         Box(
             Modifier.padding(top = 4.dp).height(40.dp).background(Brand.highlight, CircleShape)
                 .parity("$id.cta", hero.cta).clickable(onClick = action).padding(horizontal = 18.dp),
@@ -96,7 +105,7 @@ fun StatTile(id: String, stat: StatContent, modifier: Modifier = Modifier) {
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Box(Modifier.size(32.dp).background(Brand.accent.copy(alpha = 0.12f), CircleShape), contentAlignment = Alignment.Center) {
-            Icon(stat.icon, null, tint = Brand.accent, modifier = Modifier.size(16.dp))
+            ParityIcon(stat.icon, Brand.accent, Modifier.size(16.dp))
         }
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(stat.value, color = Brand.ink, fontSize = 16.sp, fontWeight = FontWeight.Bold)
@@ -114,9 +123,9 @@ fun SectionHeader(id: String, title: String) {
 }
 
 @Composable
-fun IconTile(icon: ImageVector, size: Dp = 44.dp) {
+fun IconTile(icon: Int, size: Dp = 44.dp) {
     Box(Modifier.size(size).background(Brand.surface, RoundedCornerShape(size * 0.27f)), contentAlignment = Alignment.Center) {
-        Icon(icon, null, tint = Brand.primary, modifier = Modifier.size(size * 0.45f))
+        ParityIcon(icon, Brand.primary, Modifier.size(size * 0.45f))
     }
 }
 
@@ -162,7 +171,7 @@ fun ListRow(id: String, item: ItemContent, action: () -> Unit) {
             Text(item.subtitle, color = Brand.muted, fontSize = 13.sp)
         }
         Text(item.value, color = Brand.primary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-        Icon(Icons.Filled.KeyboardArrowRight, null, tint = Brand.muted, modifier = Modifier.size(18.dp))
+        ParityIcon(R.drawable.parity_next, Brand.muted, Modifier.size(18.dp))
     }
 }
 
@@ -174,12 +183,13 @@ fun SearchField(id: String, placeholder: String, text: String, onChange: (String
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Icon(Icons.Filled.Search, null, tint = Brand.muted, modifier = Modifier.size(18.dp))
+        ParityIcon(R.drawable.parity_search, Brand.muted, Modifier.size(18.dp))
         Box(Modifier.weight(1f)) {
             if (text.isEmpty()) Text(placeholder, color = Brand.muted.copy(alpha = 0.7f), fontSize = 15.sp, modifier = Modifier.clearAndSetSemantics {})
             BasicTextField(
                 value = text, onValueChange = onChange, singleLine = true,
-                textStyle = TextStyle(color = Brand.ink, fontSize = 15.sp),
+                textStyle = TextStyle(color = Brand.ink, fontSize = 15.sp, fontFamily = ParityFont,
+                    platformStyle = PlatformTextStyle(includeFontPadding = false)),
                 modifier = Modifier.fillMaxWidth().parity(id, placeholder),
             )
         }
@@ -238,7 +248,7 @@ fun ConfirmationBanner(id: String, title: String) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Icon(Icons.Filled.CheckCircle, null, tint = Brand.success, modifier = Modifier.size(22.dp))
+        ParityIcon(R.drawable.parity_check, Brand.success, Modifier.size(22.dp))
         Text(title, color = Brand.ink, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
     }
 }
@@ -268,9 +278,11 @@ fun SettingsRow(id: String, row: RowContent) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Icon(row.icon, null, tint = Brand.primary, modifier = Modifier.width(28.dp).height(18.dp))
+        Box(Modifier.width(28.dp), contentAlignment = Alignment.Center) {
+            ParityIcon(row.icon, Brand.primary, Modifier.size(18.dp))
+        }
         Text(row.title, color = Brand.ink, fontSize = 15.sp, modifier = Modifier.weight(1f))
-        Icon(Icons.Filled.KeyboardArrowRight, null, tint = Brand.muted, modifier = Modifier.size(18.dp))
+        ParityIcon(R.drawable.parity_next, Brand.muted, Modifier.size(18.dp))
     }
 }
 
@@ -284,7 +296,9 @@ fun ToggleRow(id: String, title: String, isOn: Boolean, onToggle: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Icon(Icons.Filled.Notifications, null, tint = Brand.primary, modifier = Modifier.width(28.dp).height(18.dp))
+        Box(Modifier.width(28.dp), contentAlignment = Alignment.Center) {
+            ParityIcon(R.drawable.parity_bell, Brand.primary, Modifier.size(18.dp))
+        }
         Text(title, color = Brand.ink, fontSize = 15.sp, modifier = Modifier.weight(1f))
         Box(Modifier.width(50.dp).height(30.dp).background(if (isOn) Brand.accent else Brand.muted.copy(alpha = 0.35f), CircleShape)) {
             Box(Modifier.padding(start = knob, top = 2.dp).size(26.dp).background(Color.White, CircleShape))
@@ -294,17 +308,20 @@ fun ToggleRow(id: String, title: String, isOn: Boolean, onToggle: () -> Unit) {
 
 @Composable
 fun ParityTabBar(selected: String, onSelect: (String) -> Unit) {
-    Row(Modifier.fillMaxWidth().shadow(8.dp).background(Color.White)) {
-        Content.tabs.forEach { tab ->
-            val tint = if (selected == tab.id) Brand.primary else Brand.muted
-            Column(
-                Modifier.weight(1f).height(56.dp).parity("tab.${tab.id}", tab.title).clickable { onSelect(tab.id) },
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
-            ) {
-                Icon(tab.icon, null, tint = tint, modifier = Modifier.size(22.dp))
-                Text(tab.title, color = tint, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+    Box(Modifier.fillMaxWidth().background(Color.White)) {
+        Row(Modifier.fillMaxWidth()) {
+            Content.tabs.forEach { tab ->
+                val tint = if (selected == tab.id) Brand.primary else Brand.muted
+                Column(
+                    Modifier.weight(1f).height(56.dp).parity("tab.${tab.id}", tab.title).clickable { onSelect(tab.id) },
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+                ) {
+                    ParityIcon(tab.icon, tint, Modifier.size(22.dp))
+                    Text(tab.title, color = tint, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                }
             }
         }
+        Box(Modifier.fillMaxWidth().height(1.dp).background(Color.Black.copy(alpha = 0.06f)))
     }
 }

@@ -77,6 +77,7 @@ test("Urban Outfitters resolves to one retail demo by domain or name", () => {
   assert.equal(spec.industry, "retail");
   assert.equal(spec.brand.primary, "#111111");
   assert.equal(spec.content.detail.primaryAction, "Add to bag");
+  assert.deepEqual(spec.content.stats.filter(({ tracksBag }) => tracksBag).map(({ value }) => value), ["0 items"]);
   assert.equal(spec.flows.find(({ id }) => id === "search-filter").steps[1].text, "Nylon");
   const fromName = buildSpec(parseCompanyInput("Urban Outfitters"));
   assert.equal(fromName.slug, spec.slug);

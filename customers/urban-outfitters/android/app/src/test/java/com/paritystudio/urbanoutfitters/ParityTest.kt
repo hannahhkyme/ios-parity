@@ -39,6 +39,19 @@ class ParityTest {
     private var frameIndex = 0
 
     @Test
+    fun testBagCountAfterConfirmation() {
+        val index = Content.bagStatIndex ?: return
+        for (count in 1..2) {
+            rule.onNodeWithTag("home.card.0").performClick()
+            rule.onNodeWithTag("detail.primary").performClick()
+            rule.onNodeWithTag("detail.confirmation").assertExists()
+            rule.onNodeWithTag("tab.home").performClick()
+            val unit = if (count == 1) "item" else "items"
+            rule.onNodeWithTag("home.stat.$index").assertContentDescriptionEquals("${Content.stats[index].label}: $count $unit")
+        }
+    }
+
+    @Test
     fun testSystemBackReturnsFromProductToShop() {
         rule.onNodeWithTag("home.card.0").performClick()
         rule.onNodeWithTag("detail.back").assertExists()

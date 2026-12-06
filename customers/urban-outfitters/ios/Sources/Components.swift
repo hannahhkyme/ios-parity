@@ -1,5 +1,29 @@
 import SwiftUI
 
+extension Font {
+    static func parity(size: CGFloat, weight: Font.Weight = .regular) -> Font {
+        let face = weight == .bold ? "Bold" : weight == .semibold ? "SemiBold" : "Regular"
+        return .custom("NotoSans-\(face)", size: size)
+    }
+}
+
+struct ParityIcon: View {
+    let name: String
+    let size: CGFloat
+
+    init(_ name: String, size: CGFloat) {
+        self.name = name
+        self.size = size
+    }
+
+    var body: some View {
+        Image("parity_\(name)")
+            .resizable()
+            .frame(width: size, height: size)
+            .accessibilityHidden(true)
+    }
+}
+
 // Shared component library. Every component carries the parity id from
 // spec.json as its accessibilityIdentifier and the spec label as its
 // accessibilityLabel; the Android twin uses the same ids as testTags.
@@ -10,7 +34,7 @@ struct BrandMark: View {
         ZStack {
             RoundedRectangle(cornerRadius: size * 0.28).fill(Brand.primary)
             Text(String(Brand.name.prefix(1)))
-                .font(.system(size: size * 0.5, weight: .bold))
+                .font(.parity(size: size * 0.5, weight: .bold))
                 .foregroundStyle(Brand.highlight)
         }
         .frame(width: size, height: size)
@@ -25,11 +49,11 @@ struct TopBar: View {
         HStack(spacing: 12) {
             BrandMark()
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.system(size: 20, weight: .bold)).foregroundStyle(Brand.primary)
-                Text(subtitle).font(.system(size: 13)).foregroundStyle(Brand.muted)
+                Text(title).font(.parity(size: 20, weight: .bold)).foregroundStyle(Brand.primary)
+                Text(subtitle).font(.parity(size: 13)).foregroundStyle(Brand.muted)
             }
-            Spacer()
-            Image(systemName: "bell.fill").font(.system(size: 18)).foregroundStyle(Brand.primary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            ParityIcon("bell", size: 20).foregroundStyle(Brand.primary)
         }
         .padding(.horizontal, 20)
         .frame(height: 56)
@@ -47,18 +71,18 @@ struct HeroBanner: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(hero.eyebrow.uppercased())
-                .font(.system(size: 11, weight: .semibold)).kerning(0.8)
+                .font(.parity(size: 11, weight: .semibold)).kerning(0.8)
                 .foregroundStyle(Brand.highlight)
                 .accessibilityHidden(true)
             Text(hero.title)
-                .font(.system(size: 22, weight: .bold)).foregroundStyle(Brand.onPrimary)
+                .font(.parity(size: 22, weight: .bold)).foregroundStyle(Brand.onPrimary)
                 .accessibilityHidden(true)
             Text(hero.subtitle)
-                .font(.system(size: 14)).foregroundStyle(Brand.onPrimary.opacity(0.85))
+                .font(.parity(size: 14)).foregroundStyle(Brand.onPrimary.opacity(0.85))
                 .accessibilityHidden(true)
             Button(action: action) {
                 Text(hero.cta)
-                    .font(.system(size: 15, weight: .semibold))
+                    .font(.parity(size: 15, weight: .semibold))
                     .foregroundStyle(Brand.primary)
                     .padding(.horizontal, 18).frame(height: 40)
                     .background(Capsule().fill(Brand.highlight))
@@ -83,15 +107,15 @@ struct StatTile: View {
     let stat: StatContent
     var body: some View {
         HStack(spacing: 10) {
-            Image(systemName: stat.icon).font(.system(size: 16, weight: .semibold))
+            ParityIcon(stat.icon, size: 16)
                 .foregroundStyle(Brand.accent)
                 .frame(width: 32, height: 32)
                 .background(Circle().fill(Brand.accent.opacity(0.12)))
             VStack(alignment: .leading, spacing: 2) {
-                Text(stat.value).font(.system(size: 16, weight: .bold)).foregroundStyle(Brand.ink)
-                Text(stat.label).font(.system(size: 12)).foregroundStyle(Brand.muted)
+                Text(stat.value).font(.parity(size: 16, weight: .bold)).foregroundStyle(Brand.ink)
+                Text(stat.label).font(.parity(size: 12)).foregroundStyle(Brand.muted)
             }
-            Spacer(minLength: 0)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(12)
         .frame(maxWidth: .infinity, minHeight: 64)
@@ -107,7 +131,7 @@ struct SectionHeader: View {
     let title: String
     var body: some View {
         Text(title)
-            .font(.system(size: 17, weight: .bold)).foregroundStyle(Brand.ink)
+            .font(.parity(size: 17, weight: .bold)).foregroundStyle(Brand.ink)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 20)
             .frame(height: 28)
@@ -122,8 +146,7 @@ struct IconTile: View {
     let icon: String
     var size: CGFloat = 44
     var body: some View {
-        Image(systemName: icon)
-            .font(.system(size: size * 0.42, weight: .semibold))
+        ParityIcon(icon, size: size * 0.45)
             .foregroundStyle(Brand.primary)
             .frame(width: size, height: size)
             .background(RoundedRectangle(cornerRadius: size * 0.27).fill(Brand.surface))
@@ -133,7 +156,7 @@ struct IconTile: View {
 struct Badge: View {
     let text: String
     var body: some View {
-        Text(text).font(.system(size: 11, weight: .semibold))
+        Text(text).font(.parity(size: 11, weight: .semibold))
             .foregroundStyle(Brand.accent)
             .padding(.horizontal, 8).frame(height: 20)
             .background(Capsule().fill(Brand.accent.opacity(0.12)))
@@ -149,13 +172,13 @@ struct ItemCard: View {
             HStack(spacing: 12) {
                 IconTile(icon: item.icon)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(item.title).font(.system(size: 15, weight: .semibold)).foregroundStyle(Brand.ink)
-                    Text(item.subtitle).font(.system(size: 13)).foregroundStyle(Brand.muted)
+                    Text(item.title).font(.parity(size: 15, weight: .semibold)).foregroundStyle(Brand.ink)
+                    Text(item.subtitle).font(.parity(size: 13)).foregroundStyle(Brand.muted)
                 }
-                Spacer(minLength: 8)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 VStack(alignment: .trailing, spacing: 6) {
                     Badge(text: item.badge)
-                    Text(item.value).font(.system(size: 13, weight: .semibold)).foregroundStyle(Brand.primary)
+                    Text(item.value).font(.parity(size: 13, weight: .semibold)).foregroundStyle(Brand.primary)
                 }
             }
             .padding(14)
@@ -178,12 +201,12 @@ struct ListRow: View {
             HStack(spacing: 12) {
                 IconTile(icon: item.icon, size: 40)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(item.title).font(.system(size: 15, weight: .semibold)).foregroundStyle(Brand.ink)
-                    Text(item.subtitle).font(.system(size: 13)).foregroundStyle(Brand.muted)
+                    Text(item.title).font(.parity(size: 15, weight: .semibold)).foregroundStyle(Brand.ink)
+                    Text(item.subtitle).font(.parity(size: 13)).foregroundStyle(Brand.muted)
                 }
-                Spacer(minLength: 8)
-                Text(item.value).font(.system(size: 13, weight: .semibold)).foregroundStyle(Brand.primary)
-                Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(Brand.muted)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                Text(item.value).font(.parity(size: 13, weight: .semibold)).foregroundStyle(Brand.primary)
+                ParityIcon("next", size: 18).foregroundStyle(Brand.muted)
             }
             .padding(.horizontal, 20)
             .frame(height: 64)
@@ -201,9 +224,9 @@ struct SearchField: View {
     @Binding var text: String
     var body: some View {
         HStack(spacing: 8) {
-            Image(systemName: "magnifyingglass").foregroundStyle(Brand.muted)
-            TextField(placeholder, text: $text)
-                .font(.system(size: 15))
+            ParityIcon("search", size: 18).foregroundStyle(Brand.muted)
+            TextField("", text: $text, prompt: Text(placeholder).foregroundStyle(Brand.muted.opacity(0.7)))
+                .font(.parity(size: 15))
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .accessibilityLabel(placeholder)
@@ -223,8 +246,8 @@ struct DetailHeader: View {
         VStack(alignment: .leading, spacing: 12) {
             IconTile(icon: item.icon, size: 64)
             Badge(text: item.badge)
-            Text(item.title).font(.system(size: 26, weight: .bold)).foregroundStyle(Brand.ink)
-            Text(item.subtitle).font(.system(size: 15)).foregroundStyle(Brand.muted)
+            Text(item.title).font(.parity(size: 26, weight: .bold)).foregroundStyle(Brand.ink)
+            Text(item.subtitle).font(.parity(size: 15)).foregroundStyle(Brand.muted)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 20)
@@ -240,7 +263,7 @@ struct ValuePill: View {
     let value: String
     var body: some View {
         Text(value)
-            .font(.system(size: 15, weight: .bold)).foregroundStyle(Brand.onPrimary)
+            .font(.parity(size: 15, weight: .bold)).foregroundStyle(Brand.onPrimary)
             .padding(.horizontal, 14).frame(height: 32)
             .background(Capsule().fill(Brand.accent))
             .accessibilityLabel(value)
@@ -256,7 +279,7 @@ struct Chip: View {
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(.system(size: 15, weight: .semibold))
+                .font(.parity(size: 15, weight: .semibold))
                 .foregroundStyle(selected ? Brand.onPrimary : Brand.primary)
                 .frame(maxWidth: .infinity).frame(height: 44)
                 .background(RoundedRectangle(cornerRadius: 12).fill(selected ? Brand.primary : Color.white))
@@ -277,7 +300,7 @@ struct PrimaryButton: View {
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(.system(size: 17, weight: .semibold)).foregroundStyle(Brand.onPrimary)
+                .font(.parity(size: 17, weight: .semibold)).foregroundStyle(Brand.onPrimary)
                 .frame(maxWidth: .infinity).frame(height: 52)
                 .background(Capsule().fill(Brand.primary))
         }
@@ -293,9 +316,9 @@ struct ConfirmationBanner: View {
     let title: String
     var body: some View {
         HStack(spacing: 10) {
-            Image(systemName: "checkmark.circle.fill").font(.system(size: 20)).foregroundStyle(Brand.success)
-            Text(title).font(.system(size: 15, weight: .semibold)).foregroundStyle(Brand.ink)
-            Spacer(minLength: 0)
+            ParityIcon("check", size: 22).foregroundStyle(Brand.success)
+            Text(title).font(.parity(size: 15, weight: .semibold)).foregroundStyle(Brand.ink)
+                .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(.horizontal, 16).frame(height: 52)
         .background(RoundedRectangle(cornerRadius: 14).fill(Brand.success.opacity(0.14)))
@@ -313,14 +336,14 @@ struct ProfileHeader: View {
     var body: some View {
         HStack(spacing: 14) {
             Text(name.split(separator: " ").compactMap { $0.first }.map(String.init).joined())
-                .font(.system(size: 22, weight: .bold)).foregroundStyle(Brand.onPrimary)
+                .font(.parity(size: 22, weight: .bold)).foregroundStyle(Brand.onPrimary)
                 .frame(width: 64, height: 64)
                 .background(Circle().fill(Brand.primary))
             VStack(alignment: .leading, spacing: 4) {
-                Text(name).font(.system(size: 20, weight: .bold)).foregroundStyle(Brand.ink)
-                Text(subtitle).font(.system(size: 13)).foregroundStyle(Brand.muted)
+                Text(name).font(.parity(size: 20, weight: .bold)).foregroundStyle(Brand.ink)
+                Text(subtitle).font(.parity(size: 13)).foregroundStyle(Brand.muted)
             }
-            Spacer(minLength: 0)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(16)
         .background(RoundedRectangle(cornerRadius: 18).fill(Color.white))
@@ -337,10 +360,10 @@ struct SettingsRow: View {
     var body: some View {
         Button(action: {}) {
             HStack(spacing: 12) {
-                Image(systemName: row.icon).font(.system(size: 16)).foregroundStyle(Brand.primary).frame(width: 28)
-                Text(row.title).font(.system(size: 15)).foregroundStyle(Brand.ink)
-                Spacer()
-                Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(Brand.muted)
+                ParityIcon(row.icon, size: 18).foregroundStyle(Brand.primary).frame(width: 28)
+                Text(row.title).font(.parity(size: 15)).foregroundStyle(Brand.ink)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                ParityIcon("next", size: 18).foregroundStyle(Brand.muted)
             }
             .padding(.horizontal, 16).frame(height: 52)
             .background(Color.white)
@@ -358,9 +381,9 @@ struct ToggleRow: View {
     var body: some View {
         Button(action: { isOn.toggle() }) {
             HStack(spacing: 12) {
-                Image(systemName: "bell.fill").font(.system(size: 16)).foregroundStyle(Brand.primary).frame(width: 28)
-                Text(title).font(.system(size: 15)).foregroundStyle(Brand.ink)
-                Spacer()
+                ParityIcon("bell", size: 18).foregroundStyle(Brand.primary).frame(width: 28)
+                Text(title).font(.parity(size: 15)).foregroundStyle(Brand.ink)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 ZStack(alignment: isOn ? .trailing : .leading) {
                     Capsule().fill(isOn ? Brand.accent : Brand.muted.opacity(0.35)).frame(width: 50, height: 30)
                     Circle().fill(Color.white).frame(width: 26, height: 26).padding(2)
@@ -381,12 +404,12 @@ struct ToggleRow: View {
 struct ParityTabBar: View {
     @Binding var selected: String
     var body: some View {
-        HStack {
+        HStack(spacing: 0) {
             ForEach(Content.tabs, id: \.id) { tab in
                 Button(action: { selected = tab.id }) {
                     VStack(spacing: 4) {
-                        Image(systemName: tab.icon).font(.system(size: 20))
-                        Text(tab.title).font(.system(size: 11, weight: .semibold))
+                        ParityIcon(tab.icon, size: 22)
+                        Text(tab.title).font(.parity(size: 11, weight: .semibold))
                     }
                     .foregroundStyle(selected == tab.id ? Brand.primary : Brand.muted)
                     .frame(maxWidth: .infinity).frame(height: 56)
@@ -397,6 +420,7 @@ struct ParityTabBar: View {
                 .accessibilityIdentifier("tab.\(tab.id)")
             }
         }
-        .background(Color.white.shadow(.drop(color: .black.opacity(0.06), radius: 8, y: -2)))
+        .background(Color.white)
+        .overlay(alignment: .top) { Rectangle().fill(.black.opacity(0.06)).frame(height: 1).allowsHitTesting(false) }
     }
 }

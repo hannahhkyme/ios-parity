@@ -1,7 +1,16 @@
 import SwiftUI
+import CoreText
 
 @main
 struct ParityGeneratedApp: App {
+    init() {
+        for weight in ["Regular", "SemiBold", "Bold"] {
+            if let url = Bundle.main.url(forResource: "NotoSans-\(weight)", withExtension: "ttf") {
+                CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
+            }
+        }
+    }
+
     var body: some Scene {
         WindowGroup { RootView() }
     }
@@ -13,20 +22,24 @@ struct RootView: View {
     @State private var bagCount = 0
 
     var body: some View {
-        VStack(spacing: 0) {
-            Group {
-                switch tab {
-                case "browse": BrowseScreen(openItem: $openItem, onConfirm: { bagCount += 1 })
-                case "account": AccountScreen()
-                default: HomeScreen(
-                    bagCount: bagCount,
-                    openBrowse: { openItem = nil; tab = "browse" },
-                    openItem: { index in openItem = index; tab = "browse" }
-                )
+        GeometryReader { geometry in
+            VStack(spacing: 0) {
+                Group {
+                    switch tab {
+                    case "browse": BrowseScreen(openItem: $openItem, onConfirm: { bagCount += 1 })
+                    case "account": AccountScreen()
+                    default: HomeScreen(
+                        bagCount: bagCount,
+                        openBrowse: { openItem = nil; tab = "browse" },
+                        openItem: { index in openItem = index; tab = "browse" }
+                    )
+                    }
                 }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                ParityTabBar(selected: Binding(get: { tab }, set: { openItem = nil; tab = $0 }))
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-            ParityTabBar(selected: Binding(get: { tab }, set: { openItem = nil; tab = $0 }))
+            .padding(.top, max(0, 64 - geometry.safeAreaInsets.top))
+            .padding(.bottom, max(0, 34 - geometry.safeAreaInsets.bottom))
         }
         .background(Brand.surface.ignoresSafeArea())
         .preferredColorScheme(.light)
@@ -72,7 +85,6 @@ struct BrowseScreen: View {
     var body: some View {
         if let index = openItem {
             DetailScreen(item: Content.items[index], onBack: { openItem = nil }, onConfirm: onConfirm)
-                .transition(.move(edge: .trailing))
         } else {
             VStack(spacing: 12) {
                 SectionHeader(id: "browse.title", title: Content.tabs[1].title)
@@ -83,7 +95,7 @@ struct BrowseScreen: View {
                         ForEach(Array(Content.items.enumerated()), id: \.offset) { index, item in
                             if query.isEmpty || item.title.localizedCaseInsensitiveContains(query) {
                                 ListRow(id: "browse.row.\(index)", item: item) {
-                                    withAnimation(.easeOut(duration: 0.2)) { openItem = index }
+                                    openItem = index
                                 }
                             }
                         }
@@ -107,9 +119,14 @@ struct DetailScreen: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 Button(action: onBack) {
-                    Label("Back", systemImage: "chevron.left")
-                        .font(.system(size: 15, weight: .semibold)).foregroundStyle(Brand.primary)
+                    HStack(spacing: 4) {
+                        ParityIcon("back", size: 18)
+                        Text("Back").font(.parity(size: 15, weight: .semibold))
+                    }
+                    .foregroundStyle(Brand.primary)
+                    .frame(height: 28)
                 }
+                .buttonStyle(.plain)
                 .accessibilityIdentifier("detail.back")
                 .padding(.horizontal, 20)
                 .padding(.top, 8)
@@ -124,7 +141,7 @@ struct DetailScreen: View {
                 .padding(.horizontal, 20)
                 PrimaryButton(id: "detail.primary", title: Content.detail.primaryAction) {
                     onConfirm()
-                    withAnimation { confirmed = true }
+                    confirmed = true
                 }
                 if confirmed {
                     ConfirmationBanner(id: "detail.confirmation", title: Content.detail.confirmation)

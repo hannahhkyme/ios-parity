@@ -6,7 +6,7 @@
         "h" : 96,
         "w" : 362,
         "x" : 20,
-        "y" : 118
+        "y" : 120
       },
       "image" : "components\/account.profile.png",
       "label" : "Demo shopper",
@@ -19,7 +19,7 @@
         "h" : 52,
         "w" : 362,
         "x" : 20,
-        "y" : 230
+        "y" : 232
       },
       "image" : "components\/account.row.0.png",
       "label" : "Orders & returns",
@@ -32,7 +32,7 @@
         "h" : 52,
         "w" : 362,
         "x" : 20,
-        "y" : 283
+        "y" : 285
       },
       "image" : "components\/account.row.1.png",
       "label" : "Saved items",
@@ -45,7 +45,7 @@
         "h" : 52,
         "w" : 362,
         "x" : 20,
-        "y" : 336
+        "y" : 338
       },
       "image" : "components\/account.row.2.png",
       "label" : "Help & support",
@@ -58,7 +58,7 @@
         "h" : 56,
         "w" : 362,
         "x" : 20,
-        "y" : 404
+        "y" : 406
       },
       "image" : "components\/account.toggle.png",
       "label" : "New arrival alerts",
@@ -70,8 +70,8 @@
       "frame" : {
         "h" : 64,
         "w" : 362,
-        "x" : 20,
-        "y" : 170
+        "x" : 19.999999999999972,
+        "y" : 172
       },
       "image" : "components\/browse.row.0.png",
       "label" : "Graphic Tee",
@@ -83,8 +83,8 @@
       "frame" : {
         "h" : 64,
         "w" : 362,
-        "x" : 20,
-        "y" : 235
+        "x" : 19.999999999999972,
+        "y" : 237
       },
       "image" : "components\/browse.row.1.png",
       "label" : "Relaxed Jeans",
@@ -96,8 +96,8 @@
       "frame" : {
         "h" : 64,
         "w" : 362,
-        "x" : 20,
-        "y" : 300
+        "x" : 19.999999999999972,
+        "y" : 302
       },
       "image" : "components\/browse.row.2.png",
       "label" : "Nylon Tote",
@@ -109,8 +109,8 @@
       "frame" : {
         "h" : 64,
         "w" : 362,
-        "x" : 20,
-        "y" : 365
+        "x" : 19.999999999999972,
+        "y" : 367
       },
       "image" : "components\/browse.row.3.png",
       "label" : "Printed Throw",
@@ -121,9 +121,9 @@
       "found" : true,
       "frame" : {
         "h" : 22,
-        "w" : 305.66666666666663,
-        "x" : 62.333333333333336,
-        "y" : 125
+        "w" : 308,
+        "x" : 60,
+        "y" : 127
       },
       "image" : "components\/browse.search.png",
       "label" : "Search the shop",
@@ -136,7 +136,7 @@
         "h" : 52,
         "w" : 362,
         "x" : 20,
-        "y" : 521.33333333333326
+        "y" : 540.33333333333326
       },
       "image" : "components\/detail.confirmation.png",
       "label" : "Added to bag",
@@ -146,10 +146,10 @@
     "detail.header" : {
       "found" : true,
       "frame" : {
-        "h" : 169.33333333333331,
+        "h" : 176.33333333333331,
         "w" : 402,
         "x" : 0,
-        "y" : 106
+        "y" : 118
       },
       "image" : "components\/detail.header.png",
       "label" : "Graphic Tee",
@@ -162,7 +162,7 @@
         "h" : 44,
         "w" : 114,
         "x" : 20,
-        "y" : 389.33333333333331
+        "y" : 408.33333333333331
       },
       "image" : "components\/detail.option.0.png",
       "label" : "S",
@@ -175,7 +175,7 @@
         "h" : 45,
         "w" : 115,
         "x" : 143.5,
-        "y" : 388.83334350585938
+        "y" : 407.83334350585938
       },
       "image" : "components\/detail.option.1.png",
       "label" : "M",
@@ -188,7 +188,7 @@
         "h" : 45,
         "w" : 115,
         "x" : 267.5,
-        "y" : 388.83334350585938
+        "y" : 407.83334350585938
       },
       "image" : "components\/detail.option.2.png",
       "label" : "L",
@@ -201,7 +201,7 @@
         "h" : 28,
         "w" : 402,
         "x" : 0,
-        "y" : 343.33333333333331
+        "y" : 362.33333333333331
       },
       "image" : "components\/detail.options.png",
       "label" : "Select a size",
@@ -211,10 +211,10 @@
     "detail.primary" : {
       "found" : true,
       "frame" : {
-        "h" : 52,
+        "h" : 51.999969482421875,
         "w" : 362,
         "x" : 20,
-        "y" : 451.33333333333331
+        "y" : 470.33334350585938
       },
       "image" : "components\/detail.primary.png",
       "label" : "Add to bag",
@@ -225,9 +225,9 @@
       "found" : true,
       "frame" : {
         "h" : 32,
-        "w" : 58,
+        "w" : 54,
         "x" : 20,
-        "y" : 293.33333333333331
+        "y" : 312.33333333333331
       },
       "image" : "components\/detail.value.png",
       "label" : "$34",
@@ -237,10 +237,10 @@
     "home.card.0" : {
       "found" : true,
       "frame" : {
-        "h" : 71.999969482421875,
+        "h" : 72,
         "w" : 362,
         "x" : 20,
-        "y" : 451.33334350585938
+        "y" : 464
       },
       "image" : "components\/home.card.0.png",
       "label" : "Graphic Tee",
@@ -253,7 +253,7 @@
         "h" : 72,
         "w" : 362,
         "x" : 20,
-        "y" : 539.33333333333326
+        "y" : 552
       },
       "image" : "components\/home.card.1.png",
       "label" : "Relaxed Jeans",
@@ -263,10 +263,10 @@
     "home.hero" : {
       "found" : true,
       "frame" : {
-        "h" : 177.33333333333331,
+        "h" : 187.33333333333331,
         "w" : 362,
         "x" : 20,
-        "y" : 134
+        "y" : 136
       },
       "image" : "components\/home.hero.png",
       "label" : "THE EVERYDAY EDIT",
@@ -276,10 +276,10 @@
     "home.hero.cta" : {
       "found" : true,
       "frame" : {
-        "h" : 39.999999999999972,
-        "w" : 131.33333333333331,
+        "h" : 40,
+        "w" : 133.33333333333334,
         "x" : 38,
-        "y" : 253.33333333333334
+        "y" : 265.33333333333331
       },
       "image" : "components\/home.hero.cta.png",
       "label" : "Shop the edit",
@@ -292,7 +292,7 @@
         "h" : 28,
         "w" : 402,
         "x" : 0,
-        "y" : 407.33333333333331
+        "y" : 420
       },
       "image" : "components\/home.section.png",
       "label" : "Featured picks",
@@ -302,10 +302,10 @@
     "home.stat.0" : {
       "found" : true,
       "frame" : {
-        "h" : 64,
+        "h" : 64.666666666666686,
         "w" : 175,
         "x" : 20,
-        "y" : 327.33333333333331
+        "y" : 339.33333333333331
       },
       "image" : "components\/home.stat.0.png",
       "label" : "The edit: 4 finds",
@@ -315,10 +315,10 @@
     "home.stat.1" : {
       "found" : true,
       "frame" : {
-        "h" : 64,
+        "h" : 64.666666666666686,
         "w" : 175,
         "x" : 207,
-        "y" : 327.33333333333331
+        "y" : 339.33333333333331
       },
       "image" : "components\/home.stat.1.png",
       "label" : "Your bag: 0 items",
@@ -331,7 +331,7 @@
         "h" : 56,
         "w" : 402,
         "x" : 0,
-        "y" : 62
+        "y" : 64
       },
       "image" : "components\/home.topbar.png",
       "label" : "Urban Outfitters",
@@ -342,8 +342,8 @@
       "found" : true,
       "frame" : {
         "h" : 56,
-        "w" : 128.66666666666669,
-        "x" : 273.33333333333331,
+        "w" : 134,
+        "x" : 268,
         "y" : 784
       },
       "image" : "components\/tab.account.png",
@@ -355,8 +355,8 @@
       "found" : true,
       "frame" : {
         "h" : 56,
-        "w" : 128.66666666666666,
-        "x" : 136.66666666666666,
+        "w" : 134,
+        "x" : 134,
         "y" : 784
       },
       "image" : "components\/tab.browse.png",
@@ -368,7 +368,7 @@
       "found" : true,
       "frame" : {
         "h" : 56,
-        "w" : 128.66666666666666,
+        "w" : 134,
         "x" : 0,
         "y" : 784
       },
