@@ -448,7 +448,7 @@ export const PRESETS = {
       },
       stats: [
         { label: "The edit", value: "4 finds", icon: "star" },
-        { label: "Your bag", value: "0 items", icon: "bag" },
+        { label: "Your bag", value: "0 items", icon: "bag", tracksBag: true },
       ],
       sectionTitle: "Featured picks",
       searchPlaceholder: "Search the shop",

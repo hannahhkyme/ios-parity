@@ -10,14 +10,16 @@ struct ParityGeneratedApp: App {
 struct RootView: View {
     @State private var tab = "home"
     @State private var openItem: Int?
+    @State private var bagCount = 0
 
     var body: some View {
         VStack(spacing: 0) {
             Group {
                 switch tab {
-                case "browse": BrowseScreen(openItem: $openItem)
+                case "browse": BrowseScreen(openItem: $openItem, onConfirm: { bagCount += 1 })
                 case "account": AccountScreen()
                 default: HomeScreen(
+                    bagCount: bagCount,
                     openBrowse: { openItem = nil; tab = "browse" },
                     openItem: { index in openItem = index; tab = "browse" }
                 )
@@ -32,6 +34,7 @@ struct RootView: View {
 }
 
 struct HomeScreen: View {
+    let bagCount: Int
     let openBrowse: () -> Void
     let openItem: (Int) -> Void
     var body: some View {
@@ -41,7 +44,13 @@ struct HomeScreen: View {
                 HeroBanner(id: "home.hero", hero: Content.hero, action: openBrowse)
                 HStack(spacing: 12) {
                     ForEach(Array(Content.stats.enumerated()), id: \.offset) { index, stat in
-                        StatTile(id: "home.stat.\(index)", stat: stat)
+                        if index == Content.bagStatIndex && bagCount > 0 {
+                            StatTile(id: "home.stat.\(index)", stat: StatContent(
+                                label: stat.label, value: "\(bagCount) \(bagCount == 1 ? "item" : "items")", icon: stat.icon
+                            ))
+                        } else {
+                            StatTile(id: "home.stat.\(index)", stat: stat)
+                        }
                     }
                 }
                 .padding(.horizontal, 20)
@@ -57,11 +66,12 @@ struct HomeScreen: View {
 
 struct BrowseScreen: View {
     @Binding var openItem: Int?
+    let onConfirm: () -> Void
     @State private var query = ""
 
     var body: some View {
         if let index = openItem {
-            DetailScreen(item: Content.items[index], onBack: { openItem = nil })
+            DetailScreen(item: Content.items[index], onBack: { openItem = nil }, onConfirm: onConfirm)
                 .transition(.move(edge: .trailing))
         } else {
             VStack(spacing: 12) {
@@ -89,6 +99,7 @@ struct BrowseScreen: View {
 struct DetailScreen: View {
     let item: ItemContent
     let onBack: () -> Void
+    let onConfirm: () -> Void
     @State private var selected = 0
     @State private var confirmed = false
 
@@ -112,6 +123,7 @@ struct DetailScreen: View {
                 }
                 .padding(.horizontal, 20)
                 PrimaryButton(id: "detail.primary", title: Content.detail.primaryAction) {
+                    onConfirm()
                     withAnimation { confirmed = true }
                 }
                 if confirmed {

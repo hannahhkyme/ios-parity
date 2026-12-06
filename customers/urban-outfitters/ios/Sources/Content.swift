@@ -10,6 +10,7 @@ struct RowContent { let title: String; let icon: String }
 struct AccountContent { let name: String; let subtitle: String; let rows: [RowContent]; let toggle: String }
 
 enum Content {
+    static let bagStatIndex: Int? = 1
     static let greeting = "Style, home and more"
     static let tabs: [TabContent] = [
         TabContent(id: "home", title: "Home", icon: "house.fill"),

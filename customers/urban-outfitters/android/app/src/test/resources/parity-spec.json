@@ -124,7 +124,8 @@
       {
         "label": "Your bag",
         "value": "0 items",
-        "icon": "bag"
+        "icon": "bag",
+        "tracksBag": true
       }
     ],
     "sectionTitle": "Featured picks",

@@ -14,6 +14,7 @@ data class RowContent(val title: String, val icon: ImageVector)
 data class AccountContent(val name: String, val subtitle: String, val rows: List<RowContent>, val toggle: String)
 
 object Content {
+    val bagStatIndex: Int? = 1
     const val greeting = "Style, home and more"
     val tabs = listOf(
         TabContent("home", "Home", Icons.Filled.Home),

@@ -24,13 +24,15 @@ import androidx.compose.ui.unit.sp
 fun ParityApp() {
     var tab by remember { mutableStateOf("home") }
     var openItem by remember { mutableStateOf<Int?>(null) }
+    var bagCount by remember { mutableIntStateOf(0) }
     BackHandler(enabled = tab == "browse" && openItem != null) { openItem = null }
     Column(Modifier.fillMaxSize().background(Brand.surface).systemBarsPadding()) {
         Box(Modifier.weight(1f).fillMaxWidth()) {
             when (tab) {
-                "browse" -> BrowseScreen(openItem) { openItem = it }
+                "browse" -> BrowseScreen(openItem, onOpen = { openItem = it }, onConfirm = { bagCount++ })
                 "account" -> AccountScreen()
                 else -> HomeScreen(
+                    bagCount = bagCount,
                     openBrowse = { openItem = null; tab = "browse" },
                     openItem = { openItem = it; tab = "browse" },
                 )
@@ -41,12 +43,17 @@ fun ParityApp() {
 }
 
 @Composable
-fun HomeScreen(openBrowse: () -> Unit, openItem: (Int) -> Unit) {
+fun HomeScreen(bagCount: Int, openBrowse: () -> Unit, openItem: (Int) -> Unit) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         TopBar("home.topbar", Brand.name, Content.greeting)
         HeroBanner("home.hero", Content.hero, openBrowse)
         Row(Modifier.padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Content.stats.forEachIndexed { index, stat -> StatTile("home.stat.$index", stat, Modifier.weight(1f)) }
+            Content.stats.forEachIndexed { index, stat ->
+                val tile = if (index == Content.bagStatIndex && bagCount > 0) {
+                    stat.copy(value = "$bagCount ${if (bagCount == 1) "item" else "items"}")
+                } else stat
+                StatTile("home.stat.$index", tile, Modifier.weight(1f))
+            }
         }
         SectionHeader("home.section", Content.sectionTitle)
         for (index in 0 until 2) ItemCard("home.card.$index", Content.items[index]) { openItem(index) }
@@ -54,10 +61,10 @@ fun HomeScreen(openBrowse: () -> Unit, openItem: (Int) -> Unit) {
 }
 
 @Composable
-fun BrowseScreen(openItem: Int?, onOpen: (Int?) -> Unit) {
+fun BrowseScreen(openItem: Int?, onOpen: (Int?) -> Unit, onConfirm: () -> Unit) {
     var query by remember { mutableStateOf("") }
     if (openItem != null) {
-        DetailScreen(Content.items[openItem]) { onOpen(null) }
+        DetailScreen(Content.items[openItem], onBack = { onOpen(null) }, onConfirm = onConfirm)
         return
     }
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -78,7 +85,7 @@ fun BrowseScreen(openItem: Int?, onOpen: (Int?) -> Unit) {
 }
 
 @Composable
-fun DetailScreen(item: ItemContent, onBack: () -> Unit) {
+fun DetailScreen(item: ItemContent, onBack: () -> Unit, onConfirm: () -> Unit) {
     var selected by remember { mutableStateOf(0) }
     var confirmed by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
@@ -97,7 +104,10 @@ fun DetailScreen(item: ItemContent, onBack: () -> Unit) {
                 Chip("detail.option.$index", option, selected == index, Modifier.weight(1f)) { selected = index }
             }
         }
-        PrimaryButton("detail.primary", Content.detail.primaryAction) { confirmed = true }
+        PrimaryButton("detail.primary", Content.detail.primaryAction) {
+            onConfirm()
+            confirmed = true
+        }
         if (confirmed) ConfirmationBanner("detail.confirmation", Content.detail.confirmation)
     }
 }
