@@ -39,6 +39,15 @@ class ParityTest {
     private var frameIndex = 0
 
     @Test
+    fun testSystemBackReturnsFromProductToShop() {
+        rule.onNodeWithTag("home.card.0").performClick()
+        rule.onNodeWithTag("detail.back").assertExists()
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        rule.onNodeWithTag("browse.row.0").assertExists()
+        rule.onNodeWithTag("detail.back").assertDoesNotExist()
+    }
+
+    @Test
     fun testShopSearchSurvivesProductBack() {
         val query = spec.getJSONObject("content").getJSONArray("items").getJSONObject(2)
             .getString("title").substringBefore(" ")

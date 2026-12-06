@@ -1,5 +1,6 @@
 package __PACKAGE__
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -23,6 +24,7 @@ import androidx.compose.ui.unit.sp
 fun ParityApp() {
     var tab by remember { mutableStateOf("home") }
     var openItem by remember { mutableStateOf<Int?>(null) }
+    BackHandler(enabled = tab == "browse" && openItem != null) { openItem = null }
     Column(Modifier.fillMaxSize().background(Brand.surface).systemBarsPadding()) {
         Box(Modifier.weight(1f).fillMaxWidth()) {
             when (tab) {
