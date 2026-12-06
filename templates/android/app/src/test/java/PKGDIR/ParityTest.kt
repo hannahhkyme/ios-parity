@@ -38,6 +38,41 @@ class ParityTest {
     }
     private var frameIndex = 0
 
+    @Test
+    fun testBagCountAfterConfirmation() {
+        val index = Content.bagStatIndex ?: return
+        for (count in 1..2) {
+            rule.onNodeWithTag("home.card.0").performClick()
+            rule.onNodeWithTag("detail.primary").performClick()
+            rule.onNodeWithTag("detail.confirmation").assertExists()
+            rule.onNodeWithTag("tab.home").performClick()
+            val unit = if (count == 1) "item" else "items"
+            rule.onNodeWithTag("home.stat.$index").assertContentDescriptionEquals("${Content.stats[index].label}: $count $unit")
+        }
+    }
+
+    @Test
+    fun testSystemBackReturnsFromProductToShop() {
+        rule.onNodeWithTag("home.card.0").performClick()
+        rule.onNodeWithTag("detail.back").assertExists()
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        rule.onNodeWithTag("browse.row.0").assertExists()
+        rule.onNodeWithTag("detail.back").assertDoesNotExist()
+    }
+
+    @Test
+    fun testShopSearchSurvivesProductBack() {
+        val query = spec.getJSONObject("content").getJSONArray("items").getJSONObject(2)
+            .getString("title").substringBefore(" ")
+        rule.onNodeWithTag("tab.browse").performClick()
+        rule.onNodeWithTag("browse.search").performTextInput(query)
+        rule.onNodeWithTag("browse.row.2").performClick()
+        rule.onNodeWithTag("detail.back").performClick()
+        rule.onNodeWithTag("browse.search").assert(hasText(query))
+        rule.onNodeWithTag("browse.row.0").assertDoesNotExist()
+        rule.onNodeWithTag("browse.row.2").assertExists()
+    }
+
     private fun relaunch() {
         rule.activityRule.scenario.recreate()
         rule.waitForIdle()
