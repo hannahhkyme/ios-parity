@@ -53,11 +53,11 @@ fun HomeScreen(openBrowse: () -> Unit, openItem: (Int) -> Unit) {
 
 @Composable
 fun BrowseScreen(openItem: Int?, onOpen: (Int?) -> Unit) {
+    var query by remember { mutableStateOf("") }
     if (openItem != null) {
         DetailScreen(Content.items[openItem]) { onOpen(null) }
         return
     }
-    var query by remember { mutableStateOf("") }
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Spacer(Modifier.height(0.dp))
         SectionHeader("browse.title", Content.tabs[1].title)
