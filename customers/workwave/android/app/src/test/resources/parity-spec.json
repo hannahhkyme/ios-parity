@@ -1,0 +1,600 @@
+{
+  "schema": 1,
+  "company": "WorkWave",
+  "slug": "workwave",
+  "url": "https://www.workwave.com/",
+  "industry": "generic",
+  "tagline": "Field service scheduling, routing and dispatch",
+  "createdAt": "2026-12-09T02:02:30.561Z",
+  "brand": {
+    "primary": "#002D5C",
+    "accent": "#245DAD",
+    "highlight": "#C3E4FF",
+    "surface": "#EEF3FB",
+    "onPrimary": "#FFFFFF"
+  },
+  "ios": {
+    "target": "WorkWaveApp",
+    "bundleId": "com.paritystudio.workwave",
+    "deploymentTarget": "17.0"
+  },
+  "android": {
+    "module": "app",
+    "packageName": "com.paritystudio.workwave",
+    "minSdk": 26,
+    "compileSdk": 34
+  },
+  "icons": {
+    "home": {
+      "ios": "house.fill",
+      "android": "Home"
+    },
+    "calendar": {
+      "ios": "calendar",
+      "android": "DateRange"
+    },
+    "list": {
+      "ios": "list.bullet",
+      "android": "List"
+    },
+    "person": {
+      "ios": "person.crop.circle",
+      "android": "AccountCircle"
+    },
+    "bag": {
+      "ios": "bag.fill",
+      "android": "ShoppingCart"
+    },
+    "star": {
+      "ios": "star.fill",
+      "android": "Star"
+    },
+    "bell": {
+      "ios": "bell.fill",
+      "android": "Notifications"
+    },
+    "check": {
+      "ios": "checkmark.circle.fill",
+      "android": "CheckCircle"
+    },
+    "heart": {
+      "ios": "heart.fill",
+      "android": "Favorite"
+    },
+    "mail": {
+      "ios": "envelope.fill",
+      "android": "Email"
+    },
+    "info": {
+      "ios": "info.circle.fill",
+      "android": "Info"
+    },
+    "place": {
+      "ios": "mappin.circle.fill",
+      "android": "Place"
+    },
+    "lock": {
+      "ios": "lock.fill",
+      "android": "Lock"
+    },
+    "settings": {
+      "ios": "gearshape.fill",
+      "android": "Settings"
+    },
+    "phone": {
+      "ios": "phone.fill",
+      "android": "Phone"
+    },
+    "build": {
+      "ios": "wrench.and.screwdriver.fill",
+      "android": "Build"
+    }
+  },
+  "content": {
+    "tabs": [
+      {
+        "id": "home",
+        "title": "Today",
+        "icon": "home"
+      },
+      {
+        "id": "browse",
+        "title": "Route",
+        "icon": "place"
+      },
+      {
+        "id": "account",
+        "title": "Crew",
+        "icon": "person"
+      }
+    ],
+    "greeting": "Field service workspace",
+    "hero": {
+      "eyebrow": "Dispatch board",
+      "title": "Your route is ready",
+      "subtitle": "Four stops on the North route.",
+      "cta": "View route"
+    },
+    "stats": [
+      {
+        "label": "Scheduled",
+        "value": "4 stops",
+        "icon": "calendar"
+      },
+      {
+        "label": "Dispatch alerts",
+        "value": "1 new",
+        "icon": "bell"
+      }
+    ],
+    "sectionTitle": "Next stops",
+    "searchPlaceholder": "Search the route",
+    "items": [
+      {
+        "title": "Pest inspection",
+        "subtitle": "North business park",
+        "value": "08:30",
+        "badge": "Inspection",
+        "icon": "list"
+      },
+      {
+        "title": "Lawn treatment",
+        "subtitle": "Riverside campus",
+        "value": "10:00",
+        "badge": "Service",
+        "icon": "place"
+      },
+      {
+        "title": "Cleaning follow-up",
+        "subtitle": "Market district",
+        "value": "13:00",
+        "badge": "Follow-up",
+        "icon": "check"
+      },
+      {
+        "title": "Supply delivery",
+        "subtitle": "West depot",
+        "value": "15:00",
+        "badge": "Delivery",
+        "icon": "bag"
+      }
+    ],
+    "detail": {
+      "optionsTitle": "Stop status",
+      "options": [
+        "En route",
+        "On site",
+        "Complete"
+      ],
+      "primaryAction": "Save status",
+      "confirmation": "Stop status saved"
+    },
+    "account": {
+      "name": "North Crew",
+      "subtitle": "Field service demo account",
+      "rows": [
+        {
+          "title": "Vehicle & equipment",
+          "icon": "build"
+        },
+        {
+          "title": "Shift schedule",
+          "icon": "calendar"
+        },
+        {
+          "title": "Contact dispatch",
+          "icon": "phone"
+        }
+      ],
+      "toggle": "Route change alerts"
+    }
+  },
+  "components": [
+    {
+      "id": "home.topbar",
+      "screen": "home",
+      "kind": "TopBar",
+      "label": "WorkWave"
+    },
+    {
+      "id": "home.hero",
+      "screen": "home",
+      "kind": "HeroBanner",
+      "label": "Your route is ready"
+    },
+    {
+      "id": "home.hero.cta",
+      "screen": "home",
+      "kind": "PrimaryButton",
+      "label": "View route",
+      "role": "interactive"
+    },
+    {
+      "id": "home.stat.0",
+      "screen": "home",
+      "kind": "StatTile",
+      "label": "Scheduled: 4 stops"
+    },
+    {
+      "id": "home.stat.1",
+      "screen": "home",
+      "kind": "StatTile",
+      "label": "Dispatch alerts: 1 new"
+    },
+    {
+      "id": "home.section",
+      "screen": "home",
+      "kind": "SectionHeader",
+      "label": "Next stops"
+    },
+    {
+      "id": "home.card.0",
+      "screen": "home",
+      "kind": "ItemCard",
+      "label": "Pest inspection",
+      "role": "interactive"
+    },
+    {
+      "id": "home.card.1",
+      "screen": "home",
+      "kind": "ItemCard",
+      "label": "Lawn treatment",
+      "role": "interactive"
+    },
+    {
+      "id": "tab.home",
+      "screen": "home",
+      "kind": "TabItem",
+      "label": "Today",
+      "role": "interactive"
+    },
+    {
+      "id": "tab.browse",
+      "screen": "home",
+      "kind": "TabItem",
+      "label": "Route",
+      "role": "interactive"
+    },
+    {
+      "id": "tab.account",
+      "screen": "home",
+      "kind": "TabItem",
+      "label": "Crew",
+      "role": "interactive"
+    },
+    {
+      "id": "browse.search",
+      "screen": "browse",
+      "kind": "SearchField",
+      "label": "Search the route",
+      "role": "input"
+    },
+    {
+      "id": "browse.row.0",
+      "screen": "browse",
+      "kind": "ListRow",
+      "label": "Pest inspection",
+      "role": "interactive"
+    },
+    {
+      "id": "browse.row.1",
+      "screen": "browse",
+      "kind": "ListRow",
+      "label": "Lawn treatment",
+      "role": "interactive"
+    },
+    {
+      "id": "browse.row.2",
+      "screen": "browse",
+      "kind": "ListRow",
+      "label": "Cleaning follow-up",
+      "role": "interactive"
+    },
+    {
+      "id": "browse.row.3",
+      "screen": "browse",
+      "kind": "ListRow",
+      "label": "Supply delivery",
+      "role": "interactive"
+    },
+    {
+      "id": "detail.header",
+      "screen": "detail",
+      "kind": "DetailHeader",
+      "label": "Pest inspection"
+    },
+    {
+      "id": "detail.value",
+      "screen": "detail",
+      "kind": "ValuePill",
+      "label": "08:30"
+    },
+    {
+      "id": "detail.options",
+      "screen": "detail",
+      "kind": "SectionHeader",
+      "label": "Stop status"
+    },
+    {
+      "id": "detail.option.0",
+      "screen": "detail",
+      "kind": "Chip",
+      "label": "En route",
+      "role": "interactive",
+      "value": "selected"
+    },
+    {
+      "id": "detail.option.1",
+      "screen": "detail",
+      "kind": "Chip",
+      "label": "On site",
+      "role": "interactive",
+      "value": "unselected"
+    },
+    {
+      "id": "detail.option.2",
+      "screen": "detail",
+      "kind": "Chip",
+      "label": "Complete",
+      "role": "interactive",
+      "value": "unselected"
+    },
+    {
+      "id": "detail.primary",
+      "screen": "detail",
+      "kind": "PrimaryButton",
+      "label": "Save status",
+      "role": "interactive"
+    },
+    {
+      "id": "detail.confirmation",
+      "screen": "detail_confirmed",
+      "kind": "ConfirmationBanner",
+      "label": "Stop status saved"
+    },
+    {
+      "id": "account.profile",
+      "screen": "account",
+      "kind": "ProfileHeader",
+      "label": "North Crew"
+    },
+    {
+      "id": "account.row.0",
+      "screen": "account",
+      "kind": "SettingsRow",
+      "label": "Vehicle & equipment",
+      "role": "interactive"
+    },
+    {
+      "id": "account.row.1",
+      "screen": "account",
+      "kind": "SettingsRow",
+      "label": "Shift schedule",
+      "role": "interactive"
+    },
+    {
+      "id": "account.row.2",
+      "screen": "account",
+      "kind": "SettingsRow",
+      "label": "Contact dispatch",
+      "role": "interactive"
+    },
+    {
+      "id": "account.toggle",
+      "screen": "account",
+      "kind": "ToggleRow",
+      "label": "Route change alerts",
+      "role": "interactive",
+      "value": "off"
+    }
+  ],
+  "screens": [
+    {
+      "id": "home",
+      "name": "Today",
+      "route": []
+    },
+    {
+      "id": "browse",
+      "name": "Route",
+      "route": [
+        {
+          "action": "tap",
+          "target": "tab.browse"
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "name": "Detail",
+      "route": [
+        {
+          "action": "tap",
+          "target": "tab.browse"
+        },
+        {
+          "action": "tap",
+          "target": "browse.row.0"
+        }
+      ]
+    },
+    {
+      "id": "detail_confirmed",
+      "name": "Confirmation",
+      "route": [
+        {
+          "action": "tap",
+          "target": "tab.browse"
+        },
+        {
+          "action": "tap",
+          "target": "browse.row.0"
+        },
+        {
+          "action": "tap",
+          "target": "detail.primary"
+        }
+      ]
+    },
+    {
+      "id": "account",
+      "name": "Crew",
+      "route": [
+        {
+          "action": "tap",
+          "target": "tab.account"
+        }
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "hero-cta",
+      "name": "\"View route\" opens Route",
+      "steps": [
+        {
+          "action": "tap",
+          "target": "home.hero.cta"
+        },
+        {
+          "action": "expectExists",
+          "target": "browse.search"
+        }
+      ]
+    },
+    {
+      "id": "open-detail",
+      "name": "Open \"Pest inspection\"",
+      "steps": [
+        {
+          "action": "tap",
+          "target": "tab.browse"
+        },
+        {
+          "action": "tap",
+          "target": "browse.row.0"
+        },
+        {
+          "action": "expectLabel",
+          "target": "detail.header",
+          "value": "Pest inspection"
+        }
+      ]
+    },
+    {
+      "id": "select-option",
+      "name": "Choose \"On site\"",
+      "steps": [
+        {
+          "action": "tap",
+          "target": "tab.browse"
+        },
+        {
+          "action": "tap",
+          "target": "browse.row.0"
+        },
+        {
+          "action": "tap",
+          "target": "detail.option.1"
+        },
+        {
+          "action": "expectValue",
+          "target": "detail.option.1",
+          "value": "selected"
+        },
+        {
+          "action": "expectValue",
+          "target": "detail.option.0",
+          "value": "unselected"
+        }
+      ]
+    },
+    {
+      "id": "primary-action",
+      "name": "\"Save status\" confirms",
+      "steps": [
+        {
+          "action": "tap",
+          "target": "tab.browse"
+        },
+        {
+          "action": "tap",
+          "target": "browse.row.0"
+        },
+        {
+          "action": "tap",
+          "target": "detail.primary"
+        },
+        {
+          "action": "expectLabel",
+          "target": "detail.confirmation",
+          "value": "Stop status saved"
+        }
+      ]
+    },
+    {
+      "id": "search-filter",
+      "name": "Search \"Cleaning\" filters the list",
+      "steps": [
+        {
+          "action": "tap",
+          "target": "tab.browse"
+        },
+        {
+          "action": "type",
+          "target": "browse.search",
+          "text": "Cleaning"
+        },
+        {
+          "action": "expectExists",
+          "target": "browse.row.2"
+        },
+        {
+          "action": "expectMissing",
+          "target": "browse.row.0"
+        }
+      ]
+    },
+    {
+      "id": "toggle",
+      "name": "Turn on \"Route change alerts\"",
+      "steps": [
+        {
+          "action": "tap",
+          "target": "tab.account"
+        },
+        {
+          "action": "tap",
+          "target": "account.toggle"
+        },
+        {
+          "action": "expectValue",
+          "target": "account.toggle",
+          "value": "on"
+        }
+      ]
+    },
+    {
+      "id": "tab-nav",
+      "name": "Tab bar navigation",
+      "steps": [
+        {
+          "action": "tap",
+          "target": "tab.account"
+        },
+        {
+          "action": "expectExists",
+          "target": "account.profile"
+        },
+        {
+          "action": "tap",
+          "target": "tab.home"
+        },
+        {
+          "action": "expectExists",
+          "target": "home.hero"
+        }
+      ]
+    }
+  ]
+}
