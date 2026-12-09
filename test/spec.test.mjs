@@ -83,3 +83,15 @@ test("Urban Outfitters resolves to one retail demo by domain or name", () => {
   assert.equal(fromName.slug, spec.slug);
   assert.deepEqual(fromName.content, spec.content);
 });
+
+test("WorkWave resolves to one field-service demo by domain or name", () => {
+  const spec = buildSpec(parseCompanyInput("https://www.workwave.com/"));
+  assert.equal(spec.slug, "workwave");
+  assert.equal(spec.company, "WorkWave");
+  assert.equal(spec.url, "https://www.workwave.com/");
+  assert.equal(spec.content.detail.confirmation, "Stop status saved");
+  assert.equal(spec.flows.find(({ id }) => id === "search-filter").steps[1].text, "Cleaning");
+  const fromName = buildSpec(parseCompanyInput("WorkWave"));
+  assert.equal(fromName.slug, spec.slug);
+  assert.deepEqual(fromName.content, spec.content);
+});

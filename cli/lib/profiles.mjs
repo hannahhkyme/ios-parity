@@ -428,6 +428,54 @@ export const PRESETS = {
       },
     },
   },
+  workwave: {
+    displayName: "WorkWave",
+    industry: "generic",
+    tagline: "Field service scheduling, routing and dispatch",
+    brand: { primary: "#002D5C", accent: "#245DAD", highlight: "#C3E4FF", surface: "#EEF3FB", onPrimary: "#FFFFFF" },
+    content: {
+      tabs: [
+        { id: "home", title: "Today", icon: "home" },
+        { id: "browse", title: "Route", icon: "place" },
+        { id: "account", title: "Crew", icon: "person" },
+      ],
+      greeting: "Field service workspace",
+      hero: {
+        eyebrow: "Dispatch board",
+        title: "Your route is ready",
+        subtitle: "Four stops on the North route.",
+        cta: "View route",
+      },
+      stats: [
+        { label: "Scheduled", value: "4 stops", icon: "calendar" },
+        { label: "Dispatch alerts", value: "1 new", icon: "bell" },
+      ],
+      sectionTitle: "Next stops",
+      searchPlaceholder: "Search the route",
+      items: [
+        { title: "Pest inspection", subtitle: "North business park", value: "08:30", badge: "Inspection", icon: "list" },
+        { title: "Lawn treatment", subtitle: "Riverside campus", value: "10:00", badge: "Service", icon: "place" },
+        { title: "Cleaning follow-up", subtitle: "Market district", value: "13:00", badge: "Follow-up", icon: "check" },
+        { title: "Supply delivery", subtitle: "West depot", value: "15:00", badge: "Delivery", icon: "bag" },
+      ],
+      detail: {
+        optionsTitle: "Stop status",
+        options: ["En route", "On site", "Complete"],
+        primaryAction: "Save status",
+        confirmation: "Stop status saved",
+      },
+      account: {
+        name: "North Crew",
+        subtitle: "Field service demo account",
+        rows: [
+          { title: "Vehicle & equipment", icon: "build" },
+          { title: "Shift schedule", icon: "calendar" },
+          { title: "Contact dispatch", icon: "phone" },
+        ],
+        toggle: "Route change alerts",
+      },
+    },
+  },
   "urban-outfitters": {
     displayName: "Urban Outfitters",
     industry: "retail",
