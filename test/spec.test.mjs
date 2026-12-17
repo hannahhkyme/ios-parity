@@ -95,3 +95,17 @@ test("WorkWave resolves to one field-service demo by domain or name", () => {
   assert.equal(fromName.slug, spec.slug);
   assert.deepEqual(fromName.content, spec.content);
 });
+
+test("Blue Owl resolves to one investor-portal demo by domain or name", () => {
+  const spec = buildSpec(parseCompanyInput("https://www.blueowl.com/"));
+  assert.equal(spec.slug, "blue-owl");
+  assert.equal(spec.company, "Blue Owl");
+  assert.equal(spec.url, "https://www.blueowl.com/");
+  assert.deepEqual(spec.content.items.map(({ title }) => title), [
+    "Direct Lending", "GP Stakes", "Real Assets", "Distribution Notice",
+  ]);
+  assert.equal(spec.flows.find(({ id }) => id === "search-filter").steps[1].text, "Real");
+  const fromName = buildSpec(parseCompanyInput("Blue Owl"));
+  assert.equal(fromName.slug, spec.slug);
+  assert.deepEqual(fromName.content, spec.content);
+});

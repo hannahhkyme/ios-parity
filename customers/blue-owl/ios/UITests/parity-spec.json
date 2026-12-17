@@ -1,0 +1,600 @@
+{
+  "schema": 1,
+  "company": "Blue Owl",
+  "slug": "blue-owl",
+  "url": "https://www.blueowl.com/",
+  "industry": "banking",
+  "tagline": "Private markets investor portal demo",
+  "createdAt": "2026-12-17T00:12:58.391Z",
+  "brand": {
+    "primary": "#00244F",
+    "accent": "#175590",
+    "highlight": "#94D2FF",
+    "surface": "#EDF3FA",
+    "onPrimary": "#FFFFFF"
+  },
+  "ios": {
+    "target": "BlueOwlApp",
+    "bundleId": "com.paritystudio.blueowl",
+    "deploymentTarget": "17.0"
+  },
+  "android": {
+    "module": "app",
+    "packageName": "com.paritystudio.blueowl",
+    "minSdk": 26,
+    "compileSdk": 34
+  },
+  "icons": {
+    "home": {
+      "ios": "house.fill",
+      "android": "Home"
+    },
+    "calendar": {
+      "ios": "calendar",
+      "android": "DateRange"
+    },
+    "list": {
+      "ios": "list.bullet",
+      "android": "List"
+    },
+    "person": {
+      "ios": "person.crop.circle",
+      "android": "AccountCircle"
+    },
+    "bag": {
+      "ios": "bag.fill",
+      "android": "ShoppingCart"
+    },
+    "star": {
+      "ios": "star.fill",
+      "android": "Star"
+    },
+    "bell": {
+      "ios": "bell.fill",
+      "android": "Notifications"
+    },
+    "check": {
+      "ios": "checkmark.circle.fill",
+      "android": "CheckCircle"
+    },
+    "heart": {
+      "ios": "heart.fill",
+      "android": "Favorite"
+    },
+    "mail": {
+      "ios": "envelope.fill",
+      "android": "Email"
+    },
+    "info": {
+      "ios": "info.circle.fill",
+      "android": "Info"
+    },
+    "place": {
+      "ios": "mappin.circle.fill",
+      "android": "Place"
+    },
+    "lock": {
+      "ios": "lock.fill",
+      "android": "Lock"
+    },
+    "settings": {
+      "ios": "gearshape.fill",
+      "android": "Settings"
+    },
+    "phone": {
+      "ios": "phone.fill",
+      "android": "Phone"
+    },
+    "build": {
+      "ios": "wrench.and.screwdriver.fill",
+      "android": "Build"
+    }
+  },
+  "content": {
+    "tabs": [
+      {
+        "id": "home",
+        "title": "Portfolio",
+        "icon": "home"
+      },
+      {
+        "id": "browse",
+        "title": "Funds",
+        "icon": "list"
+      },
+      {
+        "id": "account",
+        "title": "Account",
+        "icon": "person"
+      }
+    ],
+    "greeting": "Investor portal demo",
+    "hero": {
+      "eyebrow": "PRIVATE MARKETS",
+      "title": "Your portfolio at a glance",
+      "subtitle": "Review your funds and distribution activity.",
+      "cta": "Explore funds"
+    },
+    "stats": [
+      {
+        "label": "Funds",
+        "value": "3 holdings",
+        "icon": "list"
+      },
+      {
+        "label": "Distributions",
+        "value": "1 notice",
+        "icon": "calendar"
+      }
+    ],
+    "sectionTitle": "Portfolio activity",
+    "searchPlaceholder": "Search funds and notices",
+    "items": [
+      {
+        "title": "Direct Lending",
+        "subtitle": "Private credit",
+        "value": "Credit",
+        "badge": "Fund",
+        "icon": "list"
+      },
+      {
+        "title": "GP Stakes",
+        "subtitle": "GP Strategic Capital",
+        "value": "GP",
+        "badge": "Fund",
+        "icon": "person"
+      },
+      {
+        "title": "Real Assets",
+        "subtitle": "Real estate and infrastructure",
+        "value": "Assets",
+        "badge": "Fund",
+        "icon": "place"
+      },
+      {
+        "title": "Distribution Notice",
+        "subtitle": "Quarterly activity",
+        "value": "Q3",
+        "badge": "Notice",
+        "icon": "calendar"
+      }
+    ],
+    "detail": {
+      "optionsTitle": "Update frequency",
+      "options": [
+        "Monthly",
+        "Quarterly",
+        "Annual"
+      ],
+      "primaryAction": "Save preference",
+      "confirmation": "Preference saved"
+    },
+    "account": {
+      "name": "Demo investor",
+      "subtitle": "Private markets workspace",
+      "rows": [
+        {
+          "title": "Portfolio statements",
+          "icon": "list"
+        },
+        {
+          "title": "Distribution notices",
+          "icon": "calendar"
+        },
+        {
+          "title": "Investor relations",
+          "icon": "mail"
+        }
+      ],
+      "toggle": "Distribution alerts"
+    }
+  },
+  "components": [
+    {
+      "id": "home.topbar",
+      "screen": "home",
+      "kind": "TopBar",
+      "label": "Blue Owl"
+    },
+    {
+      "id": "home.hero",
+      "screen": "home",
+      "kind": "HeroBanner",
+      "label": "Your portfolio at a glance"
+    },
+    {
+      "id": "home.hero.cta",
+      "screen": "home",
+      "kind": "PrimaryButton",
+      "label": "Explore funds",
+      "role": "interactive"
+    },
+    {
+      "id": "home.stat.0",
+      "screen": "home",
+      "kind": "StatTile",
+      "label": "Funds: 3 holdings"
+    },
+    {
+      "id": "home.stat.1",
+      "screen": "home",
+      "kind": "StatTile",
+      "label": "Distributions: 1 notice"
+    },
+    {
+      "id": "home.section",
+      "screen": "home",
+      "kind": "SectionHeader",
+      "label": "Portfolio activity"
+    },
+    {
+      "id": "home.card.0",
+      "screen": "home",
+      "kind": "ItemCard",
+      "label": "Direct Lending",
+      "role": "interactive"
+    },
+    {
+      "id": "home.card.1",
+      "screen": "home",
+      "kind": "ItemCard",
+      "label": "GP Stakes",
+      "role": "interactive"
+    },
+    {
+      "id": "tab.home",
+      "screen": "home",
+      "kind": "TabItem",
+      "label": "Portfolio",
+      "role": "interactive"
+    },
+    {
+      "id": "tab.browse",
+      "screen": "home",
+      "kind": "TabItem",
+      "label": "Funds",
+      "role": "interactive"
+    },
+    {
+      "id": "tab.account",
+      "screen": "home",
+      "kind": "TabItem",
+      "label": "Account",
+      "role": "interactive"
+    },
+    {
+      "id": "browse.search",
+      "screen": "browse",
+      "kind": "SearchField",
+      "label": "Search funds and notices",
+      "role": "input"
+    },
+    {
+      "id": "browse.row.0",
+      "screen": "browse",
+      "kind": "ListRow",
+      "label": "Direct Lending",
+      "role": "interactive"
+    },
+    {
+      "id": "browse.row.1",
+      "screen": "browse",
+      "kind": "ListRow",
+      "label": "GP Stakes",
+      "role": "interactive"
+    },
+    {
+      "id": "browse.row.2",
+      "screen": "browse",
+      "kind": "ListRow",
+      "label": "Real Assets",
+      "role": "interactive"
+    },
+    {
+      "id": "browse.row.3",
+      "screen": "browse",
+      "kind": "ListRow",
+      "label": "Distribution Notice",
+      "role": "interactive"
+    },
+    {
+      "id": "detail.header",
+      "screen": "detail",
+      "kind": "DetailHeader",
+      "label": "Direct Lending"
+    },
+    {
+      "id": "detail.value",
+      "screen": "detail",
+      "kind": "ValuePill",
+      "label": "Credit"
+    },
+    {
+      "id": "detail.options",
+      "screen": "detail",
+      "kind": "SectionHeader",
+      "label": "Update frequency"
+    },
+    {
+      "id": "detail.option.0",
+      "screen": "detail",
+      "kind": "Chip",
+      "label": "Monthly",
+      "role": "interactive",
+      "value": "selected"
+    },
+    {
+      "id": "detail.option.1",
+      "screen": "detail",
+      "kind": "Chip",
+      "label": "Quarterly",
+      "role": "interactive",
+      "value": "unselected"
+    },
+    {
+      "id": "detail.option.2",
+      "screen": "detail",
+      "kind": "Chip",
+      "label": "Annual",
+      "role": "interactive",
+      "value": "unselected"
+    },
+    {
+      "id": "detail.primary",
+      "screen": "detail",
+      "kind": "PrimaryButton",
+      "label": "Save preference",
+      "role": "interactive"
+    },
+    {
+      "id": "detail.confirmation",
+      "screen": "detail_confirmed",
+      "kind": "ConfirmationBanner",
+      "label": "Preference saved"
+    },
+    {
+      "id": "account.profile",
+      "screen": "account",
+      "kind": "ProfileHeader",
+      "label": "Demo investor"
+    },
+    {
+      "id": "account.row.0",
+      "screen": "account",
+      "kind": "SettingsRow",
+      "label": "Portfolio statements",
+      "role": "interactive"
+    },
+    {
+      "id": "account.row.1",
+      "screen": "account",
+      "kind": "SettingsRow",
+      "label": "Distribution notices",
+      "role": "interactive"
+    },
+    {
+      "id": "account.row.2",
+      "screen": "account",
+      "kind": "SettingsRow",
+      "label": "Investor relations",
+      "role": "interactive"
+    },
+    {
+      "id": "account.toggle",
+      "screen": "account",
+      "kind": "ToggleRow",
+      "label": "Distribution alerts",
+      "role": "interactive",
+      "value": "off"
+    }
+  ],
+  "screens": [
+    {
+      "id": "home",
+      "name": "Portfolio",
+      "route": []
+    },
+    {
+      "id": "browse",
+      "name": "Funds",
+      "route": [
+        {
+          "action": "tap",
+          "target": "tab.browse"
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "name": "Detail",
+      "route": [
+        {
+          "action": "tap",
+          "target": "tab.browse"
+        },
+        {
+          "action": "tap",
+          "target": "browse.row.0"
+        }
+      ]
+    },
+    {
+      "id": "detail_confirmed",
+      "name": "Confirmation",
+      "route": [
+        {
+          "action": "tap",
+          "target": "tab.browse"
+        },
+        {
+          "action": "tap",
+          "target": "browse.row.0"
+        },
+        {
+          "action": "tap",
+          "target": "detail.primary"
+        }
+      ]
+    },
+    {
+      "id": "account",
+      "name": "Account",
+      "route": [
+        {
+          "action": "tap",
+          "target": "tab.account"
+        }
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "hero-cta",
+      "name": "\"Explore funds\" opens Funds",
+      "steps": [
+        {
+          "action": "tap",
+          "target": "home.hero.cta"
+        },
+        {
+          "action": "expectExists",
+          "target": "browse.search"
+        }
+      ]
+    },
+    {
+      "id": "open-detail",
+      "name": "Open \"Direct Lending\"",
+      "steps": [
+        {
+          "action": "tap",
+          "target": "tab.browse"
+        },
+        {
+          "action": "tap",
+          "target": "browse.row.0"
+        },
+        {
+          "action": "expectLabel",
+          "target": "detail.header",
+          "value": "Direct Lending"
+        }
+      ]
+    },
+    {
+      "id": "select-option",
+      "name": "Choose \"Quarterly\"",
+      "steps": [
+        {
+          "action": "tap",
+          "target": "tab.browse"
+        },
+        {
+          "action": "tap",
+          "target": "browse.row.0"
+        },
+        {
+          "action": "tap",
+          "target": "detail.option.1"
+        },
+        {
+          "action": "expectValue",
+          "target": "detail.option.1",
+          "value": "selected"
+        },
+        {
+          "action": "expectValue",
+          "target": "detail.option.0",
+          "value": "unselected"
+        }
+      ]
+    },
+    {
+      "id": "primary-action",
+      "name": "\"Save preference\" confirms",
+      "steps": [
+        {
+          "action": "tap",
+          "target": "tab.browse"
+        },
+        {
+          "action": "tap",
+          "target": "browse.row.0"
+        },
+        {
+          "action": "tap",
+          "target": "detail.primary"
+        },
+        {
+          "action": "expectLabel",
+          "target": "detail.confirmation",
+          "value": "Preference saved"
+        }
+      ]
+    },
+    {
+      "id": "search-filter",
+      "name": "Search \"Real\" filters the list",
+      "steps": [
+        {
+          "action": "tap",
+          "target": "tab.browse"
+        },
+        {
+          "action": "type",
+          "target": "browse.search",
+          "text": "Real"
+        },
+        {
+          "action": "expectExists",
+          "target": "browse.row.2"
+        },
+        {
+          "action": "expectMissing",
+          "target": "browse.row.0"
+        }
+      ]
+    },
+    {
+      "id": "toggle",
+      "name": "Turn on \"Distribution alerts\"",
+      "steps": [
+        {
+          "action": "tap",
+          "target": "tab.account"
+        },
+        {
+          "action": "tap",
+          "target": "account.toggle"
+        },
+        {
+          "action": "expectValue",
+          "target": "account.toggle",
+          "value": "on"
+        }
+      ]
+    },
+    {
+      "id": "tab-nav",
+      "name": "Tab bar navigation",
+      "steps": [
+        {
+          "action": "tap",
+          "target": "tab.account"
+        },
+        {
+          "action": "expectExists",
+          "target": "account.profile"
+        },
+        {
+          "action": "tap",
+          "target": "tab.home"
+        },
+        {
+          "action": "expectExists",
+          "target": "home.hero"
+        }
+      ]
+    }
+  ]
+}
