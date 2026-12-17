@@ -9,7 +9,11 @@ export function parseCompanyInput(input) {
     url = `${u.protocol}//${u.host}/`;
     const host = u.hostname.replace(/^www\./, "");
     name = host.split(".")[0];
-    name = host === "urbanoutfitters.com" ? "Urban Outfitters" : name.charAt(0).toUpperCase() + name.slice(1);
+    const knownDomainNames = new Map([
+      ["urbanoutfitters.com", "Urban Outfitters"],
+      ["blueowl.com", "Blue Owl"],
+    ]);
+    name = knownDomainNames.get(host) || name.charAt(0).toUpperCase() + name.slice(1);
   }
   return { name, url };
 }

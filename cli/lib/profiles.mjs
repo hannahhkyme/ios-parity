@@ -428,6 +428,54 @@ export const PRESETS = {
       },
     },
   },
+  "blue-owl": {
+    displayName: "Blue Owl",
+    industry: "banking",
+    tagline: "Private markets investor portal demo",
+    brand: { primary: "#00244F", accent: "#175590", highlight: "#94D2FF", surface: "#EDF3FA", onPrimary: "#FFFFFF" },
+    content: {
+      tabs: [
+        { id: "home", title: "Portfolio", icon: "home" },
+        { id: "browse", title: "Funds", icon: "list" },
+        { id: "account", title: "Account", icon: "person" },
+      ],
+      greeting: "Investor portal demo",
+      hero: {
+        eyebrow: "PRIVATE MARKETS",
+        title: "Your portfolio at a glance",
+        subtitle: "Review your funds and distribution activity.",
+        cta: "Explore funds",
+      },
+      stats: [
+        { label: "Funds", value: "3 holdings", icon: "list" },
+        { label: "Distributions", value: "1 notice", icon: "calendar" },
+      ],
+      sectionTitle: "Portfolio activity",
+      searchPlaceholder: "Search funds and notices",
+      items: [
+        { title: "Direct Lending", subtitle: "Private credit", value: "Credit", badge: "Fund", icon: "list" },
+        { title: "GP Stakes", subtitle: "GP Strategic Capital", value: "GP", badge: "Fund", icon: "person" },
+        { title: "Real Assets", subtitle: "Real estate and infrastructure", value: "Assets", badge: "Fund", icon: "place" },
+        { title: "Distribution Notice", subtitle: "Quarterly activity", value: "Q3", badge: "Notice", icon: "calendar" },
+      ],
+      detail: {
+        optionsTitle: "Update frequency",
+        options: ["Monthly", "Quarterly", "Annual"],
+        primaryAction: "Save preference",
+        confirmation: "Preference saved",
+      },
+      account: {
+        name: "Demo investor",
+        subtitle: "Private markets workspace",
+        rows: [
+          { title: "Portfolio statements", icon: "list" },
+          { title: "Distribution notices", icon: "calendar" },
+          { title: "Investor relations", icon: "mail" },
+        ],
+        toggle: "Distribution alerts",
+      },
+    },
+  },
   workwave: {
     displayName: "WorkWave",
     industry: "generic",
